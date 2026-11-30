@@ -303,11 +303,11 @@ window.SPORT_TOTO_DATA = {
       {"number":8,"home":"Göztepe","away":"Trabzonspor","result":null},
       {"number":9,"home":"Beşiktaş","away":"Galatasaray","result":null},
       {"number":10,"home":"Freiburg","away":"R. Leipzig","result":"X"},
-      {"number":11,"home":"B. Dortmund","away":"B. Leverkusen","result":"X"},
-      {"number":12,"home":"O. Lyon","away":"Monaco","result":"1"},
+      {"number":11,"home":"B. Dortmund","away":"B. Leverkusen","result":"2"},
+      {"number":12,"home":"O. Lyon","away":"Monaco","result":"2"},
       {"number":13,"home":"Everton","away":"Liverpool","result":"X"},
       {"number":14,"home":"Arsenal","away":"M. City","result":"X"},
-      {"number":15,"home":"R. Sociedad","away":"Sevilla","result":"X"},
+      {"number":15,"home":"R. Sociedad","away":"Sevilla","result":"2"},
     ],
   }
 };
