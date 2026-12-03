@@ -1,5 +1,5 @@
 
-name: Oradan spor toto
+name: Oran Spor Toto
 
 on:
   workflow_dispatch:
@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: oran-spor-toto-update
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,6 +21,10 @@ jobs:
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -38,7 +46,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add data/spor-toto-analysis.json
           git add data/spor-toto-predictions.json
-          git diff --cached --quiet || git commit -m "Spor Toto veri ve tahminlerini güncelle"
-          git push
+
+          if git diff --cached --quiet; then
+            echo "Yeni degisiklik yok."
+            exit 0
+          fi
+
+          git commit -m "Spor Toto veri ve tahminlerini güncelle"
+
+          git fetch origin main
+          git rebase origin/main
+
+          git push origin HEAD:main
