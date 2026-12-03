@@ -1,1505 +1,973 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#12382b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Basketbol">
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="Basketbol maçları, klasik tahminler ve yapay zekâ model analizleri.">
+<title>NEXUS | Basketbol Merkezi</title>
+
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1b2b23;
+  --muted: #77847b;
+  --canvas: #f3f6f3;
+  --paper: #fff;
+  --line: #e2e9e3;
+  --green: #14583e;
+  --green-soft: #e8f3eb;
+  --orange: #bd7135;
+  --orange-soft: #fbf1e7;
+  --success: #2c8050;
+  --success-soft: #e8f4eb;
+  --failure: #a74f4b;
+  --failure-soft: #f9eeec;
+  --pending: #976c2d;
+  --pending-soft: #fbf4e6;
+  --shadow: 0 8px 24px rgba(29, 52, 37, .045);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; min-height: 100%; background: var(--canvas); color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px; -webkit-font-smoothing: antialiased;
+}
+body { background: radial-gradient(ellipse at 85% 0, #e3eee5 0, transparent 34rem), var(--canvas); }
+button, input, select { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #bad7c3; outline-offset: 2px; }
+.container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 30px 0 48px; }
+.header {
+  min-height: 148px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  margin-bottom: 24px; padding: 28px 32px; border: 1px solid #234a39; border-radius: 20px;
+  background: linear-gradient(118deg, #12382b, #1b4935 66%, #28583d); color: #f8fbf8;
+  box-shadow: 0 14px 35px rgba(19, 54, 39, .13); position: relative; overflow: hidden;
+}
+.header::after { content: ""; position: absolute; width: 250px; height: 250px; right: 110px; top: -155px; border: 1px solid rgba(239, 194, 141, .18); border-radius: 50%; box-shadow: 0 0 0 24px rgba(239,194,141,.035), 0 0 0 50px rgba(239,194,141,.025); pointer-events: none; }
+.header > div, .mackolik-btn { position: relative; z-index: 1; }
+.title { color: white; font-size: clamp(25px, 3vw, 34px); font-weight: 780; letter-spacing: -.045em; line-height: 1.1; }
+.subtitle { margin-top: 9px; color: #c0d5c7; font-size: 10px; font-weight: 750; letter-spacing: .14em; }
+.mackolik-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid rgba(227,244,232,.25); border-radius: 10px; background: rgba(255,255,255,.09); color: #edf7ef; text-decoration: none; font-size: 11px; font-weight: 730; white-space: nowrap; transition: background .15s ease; }
+.mackolik-btn:hover { background: rgba(255,255,255,.16); }
+.section-title { display: flex; align-items: center; gap: 9px; margin: 22px 2px 10px; color: #45584b; font-size: 11px; font-weight: 820; letter-spacing: .09em; text-transform: uppercase; }
+.section-title::before { content: ""; width: 15px; height: 2px; border-radius: 2px; background: var(--orange); }
+.engine-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; max-width: 510px; margin: 0 0 21px; padding: 5px; border: 1px solid var(--line); border-radius: 13px; background: #e9eeea; }
+.engine-btn { min-height: 43px; padding: 9px 14px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #65746a; font-size: 12px; font-weight: 730; cursor: pointer; transition: color .15s ease, background .15s ease, box-shadow .15s ease; }
+.engine-btn.active { border-color: #e3e9e3; background: var(--paper); color: var(--green); box-shadow: 0 2px 6px rgba(30,50,37,.06); }
+#classicSummary, #mlSummary { margin: 0 0 20px; }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 17px; }
+.summary-card { min-height: 91px; display: flex; flex-direction: column; justify-content: center; padding: 15px 17px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.91); box-shadow: 0 3px 12px rgba(29,52,37,.025); }
+.summary-value { color: #20382b; font-size: 23px; font-weight: 780; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.summary-label { margin-top: 4px; color: #7d8980; font-size: 10px; font-weight: 620; }
+.filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 19px 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.82); box-shadow: 0 4px 15px rgba(29,52,37,.025); }
+.filter { min-width: 0; }
+.filter label { display: block; margin: 0 0 7px 2px; color: #68776d; font-size: 10px; font-weight: 750; }
+.filter input, .filter select, .ml-filter select { width: 100%; min-width: 0; min-height: 42px; padding: 9px 11px; border: 1px solid #dce5dd; border-radius: 9px; background: #fff; color: #293b30; outline: none; font-size: 12px; }
+.filter input:focus, .filter select:focus, .ml-filter select:focus { border-color: #8cb49a; box-shadow: 0 0 0 3px rgba(48,122,77,.09); }
+input[type=date] { color-scheme: light; }
+.ml-filter { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: -5px 0 15px; }
+.hidden { display: none !important; }
+.status-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 2px 11px; color: #69786e; font-size: 11px; font-weight: 650; }
+.status-count { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid #dce8de; border-radius: 999px; background: #edf5ef; color: #356348; font-size: 10px; font-weight: 760; }
+#content { display: flex; flex-direction: column; gap: 10px; }
+.match-card { overflow: hidden; border: 1px solid #e0e8e1; border-radius: 15px; background: #fff; box-shadow: 0 4px 15px rgba(29,52,37,.035); transition: border-color .16s ease, box-shadow .16s ease; }
+.match-card:hover { border-color: #c9d9cc; box-shadow: var(--shadow); }
+.match-card.pending-card { border-color: #e8dfca; background: #fffefa; }
+.match-head { min-height: 84px; display: grid; grid-template-columns: 72px minmax(0,1fr) minmax(180px,.68fr); align-items: center; gap: 18px; padding: 13px 17px; cursor: pointer; user-select: none; }
+.match-time { text-align: center; color: #859188; font-size: 9px; line-height: 1.45; }
+.match-time strong { display: block; margin-bottom: 4px; color: var(--orange); font-size: 13px; font-weight: 780; font-variant-numeric: tabular-nums; }
+.teams { min-width: 0; }
+.team-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; line-height: 1.7; }
+.team-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #283a2f; font-size: 13px; font-weight: 690; }
+.score { flex: 0 0 auto; color: #20382b; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.score.empty { color: #adb7af; }
+.score.correct { color: var(--success); }
+.score.incorrect { color: var(--failure); }
+.prediction-box { min-width: 0; text-align: right; }
+.prediction-market { margin-bottom: 5px; color: #869188; font-size: 8px; font-weight: 780; letter-spacing: .08em; }
+.prediction { display: inline-flex; align-items: center; justify-content: center; min-width: 91px; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; font-size: 10px; font-weight: 780; white-space: nowrap; }
+.prediction.success { border-color: #d7ebdc; background: var(--success-soft); color: var(--success); }
+.prediction.fail { border-color: #f0dcda; background: var(--failure-soft); color: var(--failure); }
+.prediction.pending { border-color: #eee2c9; background: var(--pending-soft); color: var(--pending); }
+.prediction-1x2 { display: inline-flex; align-items: center; gap: 4px; margin: 5px 0 0 4px; padding: 4px 7px; border: 1px solid #e6ebe6; border-radius: 7px; background: #f7f9f7; color: #6f7d73; font-size: 9px; font-weight: 680; }
+.prediction-1x2 strong { color: #314a39; font-size: 10px; }
+.expand-icon { display: inline-block; margin-left: 4px; color: #91a097; font-size: 10px; transition: transform .15s ease; }
+.match-card.open .expand-icon { transform: rotate(180deg); }
+.details { display: none; padding: 4px 18px 17px; border-top: 1px solid #edf1ed; background: #fafcf9; }
+.match-card.open .details { display: block; }
+.detail-title, .period-title { margin: 14px 0 8px; color: #64756a; font-size: 9px; font-weight: 820; letter-spacing: .1em; text-transform: uppercase; }
+.detail-top { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 10px 0; }
+.detail-box, .x2-card, .period-card { min-width: 0; padding: 11px 8px; border: 1px solid #e5ebe5; border-radius: 10px; background: white; text-align: center; }
+.detail-label, .x2-name, .period-name { margin-bottom: 5px; color: #87938a; font-size: 9px; }
+.detail-value { color: #34483a; font-size: 13px; font-weight: 740; overflow-wrap: anywhere; }
+.x2-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 8px; }
+.x2-value { color: #34483a; font-size: 16px; font-weight: 770; }
+.x2-predicted { border-color: #e8d1b7; background: var(--orange-soft); }
+.x2-predicted .x2-value { color: #9e5e2c; }
+.period-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 7px; }
+.period-line { color: #324639; font-size: 12px; font-weight: 780; }
+.period-prediction { margin-top: 5px; color: #758379; font-size: 9px; font-weight: 720; }
+.empty, .loading { padding: 35px 18px; border: 1px dashed #d5e0d7; border-radius: 14px; background: rgba(255,255,255,.7); color: #7b8980; text-align: center; font-size: 12px; line-height: 1.7; }
+.error { padding: 16px; border: 1px solid #efd7d5; border-radius: 12px; background: #fcf1f0; color: #9f4d48; font-size: 11px; line-height: 1.6; }
+.ml-performance { margin-bottom: 12px; padding: 21px; border: 1px solid #dfe9e0; border-radius: 15px; background: linear-gradient(135deg, #fff, #f7faf7); text-align: center; box-shadow: 0 4px 15px rgba(29,52,37,.025); }
+.ml-success-rate { color: var(--green); font-size: 38px; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.ml-success-label { margin-top: 4px; color: #75837a; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.ml-success-panel { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 17px; }
+.ml-success-item { padding: 13px 8px; border: 1px solid #e4ebe4; border-radius: 10px; background: white; }
+.ml-success-item strong { display: block; color: #263d2e; font-size: 20px; font-weight: 780; }
+.ml-success-item span { display: block; margin-top: 4px; color: #87938a; font-size: 9px; }
+.ml-success-note { margin: 13px auto 0; max-width: 640px; color: #829087; font-size: 10px; line-height: 1.6; }
+.ml-model-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-top: 11px; }
+.ml-model { min-width: 0; padding: 12px; border: 1px solid #e3eae3; border-radius: 11px; background: white; text-align: center; }
+.ml-model.ensemble { border-color: #dfc4a6; background: #fffaf4; }
+.ml-model-name { color: #748078; font-size: 9px; font-weight: 790; letter-spacing: .05em; }
+.ml-model-score { margin-top: 7px; color: #273d2e; font-size: 15px; font-weight: 780; font-variant-numeric: tabular-nums; }
+.ml-note { margin-top: 5px; color: #87938a; font-size: 9px; line-height: 1.5; }
+.ml-consensus { margin-top: 10px; padding: 9px; border: 1px solid #eadbc9; border-radius: 9px; background: #fff7ed; color: #8f5a2c; text-align: center; font-size: 10px; font-weight: 780; }
+.ml-pick { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding: 9px 7px; border: 1px solid #e5ebe5; border-radius: 8px; background: #f9fbf9; }
+.ml-pick span, .ml-pick small { color: #829087; font-size: 8px; font-weight: 730; }
+.ml-pick strong { color: #334b3b; font-size: 12px; font-weight: 780; }
+.ml-pick.correct { border-color: #d6e9db; background: var(--success-soft); }
+.ml-pick.correct strong, .ml-pick.correct small { color: var(--success); }
+.ml-pick.incorrect { border-color: #eed9d7; background: var(--failure-soft); }
+.ml-pick.incorrect strong, .ml-pick.incorrect small { color: var(--failure); }
+.ml-pick.push { border-color: #eee1c9; background: var(--pending-soft); }
+.ml-pick.push strong, .ml-pick.push small { color: var(--pending); }
+.ml-main-predictions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; margin-top: 5px; }
+.ml-main-pick { display: inline-flex; align-items: center; justify-content: center; min-width: 100px; padding: 6px 9px; border: 1px solid transparent; border-radius: 8px; font-size: 10px; font-weight: 780; white-space: nowrap; }
+.ml-main-pick.success { border-color: #d7ebdc; background: var(--success-soft); color: var(--success); }
+.ml-main-pick.fail { border-color: #f0dcda; background: var(--failure-soft); color: var(--failure); }
+.ml-main-pick.pending, .ml-main-pick.push { border-color: #eee2c9; background: var(--pending-soft); color: var(--pending); }
+.ml-main-label { margin-bottom: 3px; color: #869188; font-size: 8px; font-weight: 760; }
+
+@media (max-width: 760px) {
+  .container { width: min(100% - 28px, 660px); padding-top: 16px; }
+  .header { min-height: 125px; padding: 23px; }
+  .match-head { grid-template-columns: 58px minmax(0,1fr) minmax(145px,.65fr); gap: 11px; padding: 12px; }
+  .team-name { font-size: 11px; }
+  .ml-model-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .container { width: calc(100% - 24px); padding-top: 12px; }
+  .header { min-height: 112px; margin-bottom: 19px; padding: 19px 16px; border-radius: 16px; }
+  .title { font-size: 23px; }
+  .subtitle { max-width: 245px; font-size: 8px; line-height: 1.6; }
+  .header::after { right: 45px; top: -165px; }
+  .mackolik-btn { padding: 9px 10px; font-size: 10px; }
+  .engine-switch { max-width: none; }
+  .engine-btn { padding-inline: 8px; font-size: 11px; }
+  .summary { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .summary-card { min-height: 75px; padding: 12px; }
+  .summary-value { font-size: 20px; }
+  .filters { grid-template-columns: 1fr 1fr; gap: 9px; padding: 12px; }
+  .filter:first-child { grid-column: 1 / -1; }
+  .ml-filter { grid-template-columns: 1fr; }
+  .match-head { grid-template-columns: 47px minmax(0,1fr); gap: 9px; padding: 11px 10px; }
+  .prediction-box { grid-column: 2; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; text-align: left; }
+  .prediction-market { grid-column: 1 / -1; }
+  .prediction-1x2 { justify-self: start; margin-left: 0; }
+  .expand-icon { justify-self: end; }
+  .ml-main-predictions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .ml-main-pick { min-width: 0; font-size: 9px; }
+  .details { padding-inline: 11px; }
+  .detail-top { gap: 6px; }
+  .detail-box { padding: 9px 5px; }
+  .detail-label { font-size: 8px; }
+  .period-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .ml-model-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .ml-model { padding: 9px 7px; }
+}
+@media (max-width: 370px) {
+  .filters { grid-template-columns: 1fr; }
+  .filter:first-child { grid-column: auto; }
+  .detail-top { grid-template-columns: 1fr; }
+  .ml-success-panel { grid-template-columns: 1fr; }
+  .ml-model-grid { grid-template-columns: 1fr; }
+  .header { align-items: flex-start; }
+  .mackolik-btn { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+  <div class="header">
+    <div>
+      <div class="title">Basketbol Merkezi</div>
+      <div class="subtitle" id="headerSubtitle">NEXUS · MAÇ ANALİZİ VE TAHMİN MODELLERİ</div>
+    </div>
+    <a href="https://teador612.github.io/mackolik1/" class="mackolik-btn">Ana Sayfa</a>
+  </div>
+
+  <div class="section-title">Tahmin Motoru</div>
+  <div class="engine-switch">
+    <button class="engine-btn active" id="classicBtn" type="button">Klasik Motor</button>
+    <button class="engine-btn" id="mlBtn" type="button">Yapay Zekâ (ML)</button>
+  </div>
+
+  <div id="classicSummary">
+    <div class="section-title">Maç Toplam Alt / Üst Başarısı</div>
+    <div class="summary">
+      <div class="summary-card"><div class="summary-value" id="successRate">-</div><div class="summary-label">Başarı</div></div>
+      <div class="summary-card"><div class="summary-value" id="successful">-</div><div class="summary-label">Başarılı</div></div>
+      <div class="summary-card"><div class="summary-value" id="failed">-</div><div class="summary-label">Başarısız</div></div>
+      <div class="summary-card"><div class="summary-value" id="completed">-</div><div class="summary-label">Biten</div></div>
+    </div>
+    <div class="section-title">Maç Sonucu (1X2) Başarısı</div>
+    <div class="summary">
+      <div class="summary-card"><div class="summary-value" id="successRate1X2">-</div><div class="summary-label">Başarı</div></div>
+      <div class="summary-card"><div class="summary-value" id="successful1X2">-</div><div class="summary-label">Başarılı</div></div>
+      <div class="summary-card"><div class="summary-value" id="failed1X2">-</div><div class="summary-label">Başarısız</div></div>
+      <div class="summary-card"><div class="summary-value" id="completed1X2">-</div><div class="summary-label">Biten</div></div>
+    </div>
+  </div>
+
+  <div id="mlSummary" class="hidden">
+    <div class="section-title">Yapay Zekâ Tahmin Başarı Oranı</div>
+    <div id="mlPerformance" class="ml-performance">
+      <div class="loading">MS başarı oranı hesaplanıyor...</div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="filter"><label for="dateFilter">Tarih</label><input type="date" id="dateFilter"></div>
+    <div class="filter">
+      <label for="leagueFilter">Lig</label>
+      <select id="leagueFilter"><option value="all">Tüm ligler</option><option value="NBA">NBA</option></select>
+    </div>
+    <div class="filter">
+      <label for="statusFilter">Durum</label>
+      <select id="statusFilter">
+        <option value="all">Tümü</option><option value="pending">Oynanmamış</option>
+        <option value="success">Başarılı</option><option value="failed">Başarısız</option><option value="push">Push</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="mlTypeFilter" class="ml-filter hidden">
+    <select id="mlPeriodFilter">
+      <option value="all">Gelecek + geçmiş maçlar</option>
+      <option value="upcoming">Gelecek maçlar</option>
+      <option value="historical_backtest">Geçmiş backtest maçları</option>
+    </select>
+    <select id="mlModelFilter">
+      <option value="all">Tüm modeller</option><option value="RandomForest">Random Forest</option>
+      <option value="XGBoost">XGBoost</option><option value="LightGBM">LightGBM</option>
+      <option value="CatBoost">CatBoost</option><option value="Ensemble">Ensemble</option>
+    </select>
+  </div>
+
+  <div class="status-line"><span id="dateTitle">Maçlar</span><span class="status-count" id="matchCount">0 maç</span></div>
+  <div id="content"><div class="loading">Veriler yükleniyor...</div></div>
+</main>
+
+<script>
 "use strict";
 
-const CACHE_KEY = "?v=" + Date.now();
-const MODEL_NAMES = ["RandomForest", "XGBoost", "LightGBM", "CatBoost"];
-const MODEL_LABELS = {
-  RandomForest: "Random Forest",
-  XGBoost: "XGBoost",
-  LightGBM: "LightGBM",
-  CatBoost: "CatBoost"
-};
+const CACHE_KEY="?v="+Date.now();
+const MODEL_NAMES=["RandomForest","XGBoost","LightGBM","CatBoost"];
+const MODEL_LABELS={RandomForest:"Random Forest",XGBoost:"XGBoost",LightGBM:"LightGBM",CatBoost:"CatBoost"};
 
-let engine = "classic";
-let predictions = [];
-let mlPredictions = [];
-let basketballMatches = [];
-let mlResults = null;
-let mlMeta = null;
-let actualById = new Map();
+let engine="classic";
+let predictions=[];
+let mlPredictions=[];
+let mlResults=null;
+let mlMeta=null;
+let basketballMatches=[];
+let actualById=new Map();
 
-const dateFilter = document.getElementById("dateFilter");
-const leagueFilter = document.getElementById("leagueFilter");
-const statusFilter = document.getElementById("statusFilter");
-const mlPeriodFilter = document.getElementById("mlPeriodFilter");
-const mlModelFilter = document.getElementById("mlModelFilter");
-const content = document.getElementById("content");
-const matchCount = document.getElementById("matchCount");
-const dateTitle = document.getElementById("dateTitle");
+const dateFilter=document.getElementById("dateFilter");
+const leagueFilter=document.getElementById("leagueFilter");
+const statusFilter=document.getElementById("statusFilter");
+const mlPeriodFilter=document.getElementById("mlPeriodFilter");
+const mlModelFilter=document.getElementById("mlModelFilter");
+const content=document.getElementById("content");
+const matchCount=document.getElementById("matchCount");
+const dateTitle=document.getElementById("dateTitle");
 
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+function escapeHtml(value){
+  return String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
 }
-
-function number(value) {
-  if (value === null || value === undefined || value === "") return null;
-  const n = Number(value);
-  return Number.isFinite(n) ? n : null;
+function number(value){
+  if(value===null||value===undefined||value==="")return null;
+  const n=Number(value);return Number.isFinite(n)?n:null;
 }
-
-function normalizeDate(value) {
-  if (!value) return "";
-  const text = String(value).trim();
-
-  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
-
-  const match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return match ? `${match[1]}-${match[2]}-${match[3]}` : "";
+function normalizeDate(value){
+  if(!value)return "";
+  const text=String(value).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(text))return text;
+  const match=text.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return match?match[1]+"-"+match[2]+"-"+match[3]:"";
 }
-
-function todayString() {
-  const now = new Date();
-
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+function todayString(){
+  const now=new Date();
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 }
-
-function formatDate(date) {
-  if (!date) return "-";
-
-  const parts = date.split("-");
-  return parts.length === 3
-    ? `${parts[2]}.${parts[1]}.${parts[0]}`
-    : date;
+function formatDate(date){
+  if(!date)return "-";
+  const parts=date.split("-");
+  return parts.length===3?parts[2]+"."+parts[1]+"."+parts[0]:date;
 }
-
-function getDate(p) {
-  return normalizeDate(p.date ?? p.utcDate);
-}
-
-function getTime(p) {
-  if (p.time) return String(p.time);
-
-  if (p.utcDate) {
-    const d = new Date(p.utcDate);
-
-    if (!Number.isNaN(d.getTime())) {
-      return d.toLocaleTimeString("tr-TR", {
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: "Europe/Istanbul"
-      });
-    }
+function getDate(p){return normalizeDate(p.date??p.utcDate)}
+function getTime(p){
+  if(p.time)return String(p.time);
+  if(p.utcDate){
+    const d=new Date(p.utcDate);
+    if(!Number.isNaN(d.getTime()))return d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Istanbul"});
   }
-
   return "";
 }
 
-/* =========================================================
-   KLASİK MOTOR
-========================================================= */
-
-function hasRealScore(p) {
-  return number(p.homeScore) !== null &&
-         number(p.awayScore) !== null;
+/* KLASİK MOTOR */
+function hasRealScore(p){return number(p.homeScore)!==null&&number(p.awayScore)!==null}
+function isFinished(p){
+  if(p.isFinished===true||p.played===true)return true;
+  const values=[p.status,p.matchStatus,p.gameStatus,p.state].filter(v=>v!==null&&v!==undefined).map(v=>String(v).trim().toLowerCase());
+  const words=["finished","completed","final","ended","ft","full_time","full time","bitmiş","bitmis","tamamlandı","tamamlandi"];
+  return values.some(v=>words.includes(v));
 }
-
-function isFinished(p) {
-  if (p.isFinished === true || p.played === true) return true;
-
-  const values = [
-    p.status,
-    p.matchStatus,
-    p.gameStatus,
-    p.state
-  ]
-    .filter(v => v !== null && v !== undefined)
-    .map(v => String(v).trim().toLowerCase());
-
-  const words = [
-    "finished", "completed", "final", "ended", "ft",
-    "full_time", "full time", "bitmiş", "bitmis",
-    "tamamlandı", "tamamlandi"
-  ];
-
-  return values.some(v => words.includes(v));
-}
-
-function isStarted(p) {
-  if (p.isUnstarted === true) return false;
-
-  const values = [
-    p.status,
-    p.matchStatus,
-    p.gameStatus,
-    p.state
-  ]
-    .filter(v => v !== null && v !== undefined)
-    .map(v => String(v).trim().toLowerCase());
-
-  const pending = [
-    "not_started", "not started", "scheduled", "upcoming",
-    "pending", "pre-match", "prematch", "bekliyor",
-    "başlamadı", "baslamadi", "oynanmadı", "oynanmadi"
-  ];
-
-  if (values.some(v => pending.includes(v))) return false;
-
-  const started = [
-    "live", "in_progress", "in progress", "started",
-    "playing", "ongoing", "finished", "completed",
-    "final", "ended", "ft", "full_time", "full time"
-  ];
-
-  if (values.some(v => started.includes(v))) return true;
-  if (p.isLive === true || isFinished(p)) return true;
-  if (hasRealScore(p)) return true;
-
+function isStarted(p){
+  if(p.isUnstarted===true)return false;
+  const values=[p.status,p.matchStatus,p.gameStatus,p.state].filter(v=>v!==null&&v!==undefined).map(v=>String(v).trim().toLowerCase());
+  const pending=["not_started","not started","scheduled","upcoming","pending","pre-match","prematch","bekliyor","başlamadı","baslamadi","oynanmadı","oynanmadi"];
+  if(values.some(v=>pending.includes(v)))return false;
+  const started=["live","in_progress","in progress","started","playing","ongoing","finished","completed","final","ended","ft","full_time","full time"];
+  if(values.some(v=>started.includes(v)))return true;
+  if(p.isLive===true||isFinished(p))return true;
+  if(hasRealScore(p))return true;
   return false;
 }
-
-function getStatus(p) {
-  if (!isFinished(p)) return "pending";
-
-  if (p.result === "successful" || p.success === true) return "success";
-  if (p.result === "failed" || p.success === false) return "failed";
-  if (p.result === "push" || p.result === "Push") return "push";
-
+function getStatus(p){
+  if(!isFinished(p))return "pending";
+  if(p.result==="successful"||p.success===true)return "success";
+  if(p.result==="failed"||p.success===false)return "failed";
+  if(p.result==="push"||p.result==="Push")return "push";
   return "pending";
 }
-
-function statusText(status) {
-  if (status === "success") return "✓ Başarılı";
-  if (status === "failed") return "✕ Başarısız";
-  if (status === "push") return "＝ Push";
-
+function statusText(status){
+  if(status==="success")return "✓ Başarılı";
+  if(status==="failed")return "✕ Başarısız";
+  if(status==="push")return "＝ Push";
   return "Bekliyor";
 }
-
-function predictionClass(status) {
-  return status === "success"
-    ? "success"
-    : status === "failed"
-      ? "fail"
-      : "pending";
+function predictionClass(status){return status==="success"?"success":status==="failed"?"fail":"pending"}
+function predictionText(p){
+  const prediction=String(p.prediction??"").trim();
+  const line=number(p.line)??number(p.barem);
+  if(!prediction)return "Tahmin yok";
+  return line===null?prediction:prediction+" "+line.toFixed(2);
 }
-
-function predictionText(p) {
-  const prediction = String(p.prediction ?? "").trim();
-  const line = number(p.line) ?? number(p.barem);
-
-  if (!prediction) return "Tahmin yok";
-
-  return line === null
-    ? prediction
-    : prediction + " " + line.toFixed(2);
+function get1X2(p){
+  const prediction=String(p.prediction1X2??"").trim();
+  if(!prediction)return null;
+  return {prediction,confidence:number(p.confidence1X2),home:number(p.homeWinProbability),draw:number(p.drawProbability),away:number(p.awayWinProbability),actual:String(p.actualResult1X2??"").trim()};
 }
-
-function get1X2(p) {
-  const prediction = String(p.prediction1X2 ?? "").trim();
-
-  if (!prediction) return null;
-
-  return {
-    prediction,
-    confidence: number(p.confidence1X2),
-    home: number(p.homeWinProbability),
-    draw: number(p.drawProbability),
-    away: number(p.awayWinProbability),
-    actual: String(p.actualResult1X2 ?? "").trim()
-  };
-}
-
-function get1X2Status(p) {
-  if (!isFinished(p)) return "pending";
-
-  if (p.success1X2 === true || p.result1X2 === "successful") {
-    return "success";
-  }
-
-  if (p.success1X2 === false || p.result1X2 === "failed") {
-    return "failed";
-  }
-
+function get1X2Status(p){
+  if(!isFinished(p))return "pending";
+  if(p.success1X2===true||p.result1X2==="successful")return "success";
+  if(p.success1X2===false||p.result1X2==="failed")return "failed";
   return "pending";
 }
-
-function oneXTwoBadge(p) {
-  const data = get1X2(p);
-  if (!data) return "";
-
-  const status = get1X2Status(p);
-  let label = data.prediction;
-
-  if (status === "success") label = "✓ " + label;
-  if (status === "failed") label = "✕ " + label;
-
+function oneXTwoBadge(p){
+  const data=get1X2(p);if(!data)return "";
+  const status=get1X2Status(p);let label=data.prediction;
+  if(status==="success")label="✓ "+label;
+  if(status==="failed")label="✕ "+label;
   return `<div class="prediction-1x2">Maç Sonu: <strong>${escapeHtml(label)}</strong></div>`;
 }
-
-function getPeriodData(p, key) {
-  const data = p[key];
-  return data && typeof data === "object" ? data : null;
+function getPeriodData(p,key){const data=p[key];return data&&typeof data==="object"?data:null}
+function periodCard(title,p,key){
+  const data=getPeriodData(p,key);if(!data)return "";
+  const line=number(data.line)??number(data.barem);
+  return `<div class="period-card"><div class="period-name">${escapeHtml(title)}</div><div class="period-line">${line!==null?line.toFixed(2):"-"}</div><div class="period-prediction">${escapeHtml(data.prediction??data.result??"-")}</div></div>`;
 }
-
-function periodCard(title, p, key) {
-  const data = getPeriodData(p, key);
-  if (!data) return "";
-
-  const line = number(data.line) ?? number(data.barem);
-
-  return `
-    <div class="period-card">
-      <div class="period-name">${escapeHtml(title)}</div>
-      <div class="period-line">${line !== null ? line.toFixed(2) : "-"}</div>
-      <div class="period-prediction">${escapeHtml(data.prediction ?? data.result ?? "-")}</div>
-    </div>`;
-}
-
-function buildPeriodSection(p) {
-  const cards = [];
-  const mainLine = number(p.line) ?? number(p.barem);
-
-  if (mainLine !== null) {
-    cards.push(`
-      <div class="period-card">
-        <div class="period-name">Maç</div>
-        <div class="period-line">${mainLine.toFixed(2)}</div>
-        <div class="period-prediction">${escapeHtml(p.prediction ?? "-")}</div>
-      </div>`);
+function buildPeriodSection(p){
+  const cards=[];const mainLine=number(p.line)??number(p.barem);
+  if(mainLine!==null)cards.push(`<div class="period-card"><div class="period-name">Maç</div><div class="period-line">${mainLine.toFixed(2)}</div><div class="period-prediction">${escapeHtml(p.prediction??"-")}</div></div>`);
+  const firstHalf=p.firstHalfTotal??p.firstHalf??null;
+  if(firstHalf&&typeof firstHalf==="object"){
+    const line=number(firstHalf.line)??number(firstHalf.barem);
+    cards.push(`<div class="period-card"><div class="period-name">İY</div><div class="period-line">${line!==null?line.toFixed(2):"-"}</div><div class="period-prediction">${escapeHtml(firstHalf.prediction??firstHalf.result??"-")}</div></div>`);
   }
-
-  const firstHalf = p.firstHalfTotal ?? p.firstHalf ?? null;
-
-  if (firstHalf && typeof firstHalf === "object") {
-    const line = number(firstHalf.line) ?? number(firstHalf.barem);
-
-    cards.push(`
-      <div class="period-card">
-        <div class="period-name">İY</div>
-        <div class="period-line">${line !== null ? line.toFixed(2) : "-"}</div>
-        <div class="period-prediction">${escapeHtml(firstHalf.prediction ?? firstHalf.result ?? "-")}</div>
-      </div>`);
+  for(const key of ["q1","q2","q3","q4"]){const card=periodCard(key.toUpperCase(),p,key);if(card)cards.push(card)}
+  return cards.length?`<div class="period-title">Periyot tahminleri</div><div class="period-grid">${cards.join("")}</div>`:"";
+}
+function buildClassicDetails(p){
+  const expected=number(p.expectedTotal),homeExpected=number(p.expectedHome),awayExpected=number(p.expectedAway),confidence=number(p.confidence);
+  const sampleHome=number(p.homeSample),sampleAway=number(p.awaySample),x2=get1X2(p);
+  return `<div class="details">
+    <div class="detail-top">
+      <div class="detail-box"><div class="detail-label">Maç baremi</div><div class="detail-value">${number(p.line)!==null?number(p.line).toFixed(2):number(p.barem)!==null?number(p.barem).toFixed(2):"-"}</div></div>
+      <div class="detail-box"><div class="detail-label">Beklenen toplam</div><div class="detail-value">${expected!==null?expected.toFixed(2):"-"}</div></div>
+      <div class="detail-box"><div class="detail-label">Güven</div><div class="detail-value">${confidence!==null?"%"+Math.round(confidence):"-"}</div></div>
+    </div>
+    <div class="detail-top">
+      <div class="detail-box"><div class="detail-label">Ev beklenen</div><div class="detail-value">${homeExpected!==null?homeExpected.toFixed(2):"-"}</div></div>
+      <div class="detail-box"><div class="detail-label">Deplasman beklenen</div><div class="detail-value">${awayExpected!==null?awayExpected.toFixed(2):"-"}</div></div>
+      <div class="detail-box"><div class="detail-label">Örneklem</div><div class="detail-value">${sampleHome!==null?sampleHome:"-"} / ${sampleAway!==null?sampleAway:"-"}</div></div>
+    </div>
+    ${x2?`<div class="detail-title">Maç Sonucu Tahmini</div><div class="x2-grid">
+      <div class="x2-card ${x2.prediction==="1"?"x2-predicted":""}"><div class="x2-name">1 · Ev sahibi</div><div class="x2-value">${x2.home!==null?"%"+x2.home.toFixed(1):"-"}</div></div>
+      <div class="x2-card ${x2.prediction==="X"?"x2-predicted":""}"><div class="x2-name">X · Beraberlik</div><div class="x2-value">${x2.draw!==null?"%"+x2.draw.toFixed(1):"-"}</div></div>
+      <div class="x2-card ${x2.prediction==="2"?"x2-predicted":""}"><div class="x2-name">2 · Deplasman</div><div class="x2-value">${x2.away!==null?"%"+x2.away.toFixed(1):"-"}</div></div>
+    </div><div class="detail-top">
+      <div class="detail-box"><div class="detail-label">Tahmin</div><div class="detail-value">${escapeHtml(x2.prediction)}</div></div>
+      <div class="detail-box"><div class="detail-label">Güven</div><div class="detail-value">${x2.confidence!==null?"%"+x2.confidence.toFixed(1):"-"}</div></div>
+      <div class="detail-box"><div class="detail-label">Sonuç</div><div class="detail-value">${escapeHtml(x2.actual||"-")}</div></div>
+    </div>`:""}
+    ${buildPeriodSection(p)}
+  </div>`;
+}
+function updateClassicSummary(){
+  let completed=0,successful=0,failed=0,completed1X2=0,successful1X2=0,failed1X2=0;
+  for(const p of predictions){
+    const status=getStatus(p);
+    if(status==="success"){completed++;successful++}else if(status==="failed"){completed++;failed++}else if(status==="push")completed++;
+    const s=get1X2Status(p);
+    if(s==="success"){completed1X2++;successful1X2++}else if(s==="failed"){completed1X2++;failed1X2++}
   }
-
-  for (const key of ["q1", "q2", "q3", "q4"]) {
-    const card = periodCard(key.toUpperCase(), p, key);
-    if (card) cards.push(card);
-  }
-
-  return cards.length
-    ? `<div class="period-title">Periyot tahminleri</div><div class="period-grid">${cards.join("")}</div>`
-    : "";
+  const denominator=successful+failed,denominator1=successful1X2+failed1X2;
+  document.getElementById("successRate").textContent="%"+(denominator?successful/denominator*100:0).toFixed(1);
+  document.getElementById("successful").textContent=successful;
+  document.getElementById("failed").textContent=failed;
+  document.getElementById("completed").textContent=completed;
+  document.getElementById("successRate1X2").textContent="%"+(denominator1?successful1X2/denominator1*100:0).toFixed(1);
+  document.getElementById("successful1X2").textContent=successful1X2;
+  document.getElementById("failed1X2").textContent=failed1X2;
+  document.getElementById("completed1X2").textContent=completed1X2;
 }
 
-function buildClassicDetails(p) {
-  const expected = number(p.expectedTotal);
-  const homeExpected = number(p.expectedHome);
-  const awayExpected = number(p.expectedAway);
-  const confidence = number(p.confidence);
-  const sampleHome = number(p.homeSample);
-  const sampleAway = number(p.awaySample);
-  const x2 = get1X2(p);
-
-  return `
-    <div class="details">
-      <div class="detail-top">
-        <div class="detail-box">
-          <div class="detail-label">Maç baremi</div>
-          <div class="detail-value">${number(p.line) !== null ? number(p.line).toFixed(2) : number(p.barem) !== null ? number(p.barem).toFixed(2) : "-"}</div>
-        </div>
-        <div class="detail-box">
-          <div class="detail-label">Beklenen toplam</div>
-          <div class="detail-value">${expected !== null ? expected.toFixed(2) : "-"}</div>
-        </div>
-        <div class="detail-box">
-          <div class="detail-label">Güven</div>
-          <div class="detail-value">${confidence !== null ? "%" + Math.round(confidence) : "-"}</div>
-        </div>
-      </div>
-
-      <div class="detail-top">
-        <div class="detail-box">
-          <div class="detail-label">Ev beklenen</div>
-          <div class="detail-value">${homeExpected !== null ? homeExpected.toFixed(2) : "-"}</div>
-        </div>
-        <div class="detail-box">
-          <div class="detail-label">Deplasman beklenen</div>
-          <div class="detail-value">${awayExpected !== null ? awayExpected.toFixed(2) : "-"}</div>
-        </div>
-        <div class="detail-box">
-          <div class="detail-label">Örneklem</div>
-          <div class="detail-value">${sampleHome !== null ? sampleHome : "-"} / ${sampleAway !== null ? sampleAway : "-"}</div>
-        </div>
-      </div>
-
-      ${x2 ? `
-        <div class="detail-title">Maç Sonucu Tahmini</div>
-        <div class="x2-grid">
-          <div class="x2-card ${x2.prediction === "1" ? "x2-predicted" : ""}">
-            <div class="x2-name">1 · Ev sahibi</div>
-            <div class="x2-value">${x2.home !== null ? "%" + x2.home.toFixed(1) : "-"}</div>
-          </div>
-          <div class="x2-card ${x2.prediction === "X" ? "x2-predicted" : ""}">
-            <div class="x2-name">X · Beraberlik</div>
-            <div class="x2-value">${x2.draw !== null ? "%" + x2.draw.toFixed(1) : "-"}</div>
-          </div>
-          <div class="x2-card ${x2.prediction === "2" ? "x2-predicted" : ""}">
-            <div class="x2-name">2 · Deplasman</div>
-            <div class="x2-value">${x2.away !== null ? "%" + x2.away.toFixed(1) : "-"}</div>
-          </div>
-        </div>
-
-        <div class="detail-top">
-          <div class="detail-box">
-            <div class="detail-label">Tahmin</div>
-            <div class="detail-value">${escapeHtml(x2.prediction)}</div>
-          </div>
-          <div class="detail-box">
-            <div class="detail-label">Güven</div>
-            <div class="detail-value">${x2.confidence !== null ? "%" + x2.confidence.toFixed(1) : "-"}</div>
-          </div>
-          <div class="detail-box">
-            <div class="detail-label">Sonuç</div>
-            <div class="detail-value">${escapeHtml(x2.actual || "-")}</div>
-          </div>
-        </div>
-      ` : ""}
-
-      ${buildPeriodSection(p)}
-    </div>`;
-}
-
-function updateClassicSummary() {
-  let completed = 0;
-  let successful = 0;
-  let failed = 0;
-  let completed1X2 = 0;
-  let successful1X2 = 0;
-  let failed1X2 = 0;
-
-  for (const p of predictions) {
-    const status = getStatus(p);
-
-    if (status === "success") {
-      completed++;
-      successful++;
-    } else if (status === "failed") {
-      completed++;
-      failed++;
-    } else if (status === "push") {
-      completed++;
-    }
-
-    const s = get1X2Status(p);
-
-    if (s === "success") {
-      completed1X2++;
-      successful1X2++;
-    } else if (s === "failed") {
-      completed1X2++;
-      failed1X2++;
-    }
-  }
-
-  const denominator = successful + failed;
-  const denominator1 = successful1X2 + failed1X2;
-
-  document.getElementById("successRate").textContent =
-    "%" + (denominator ? successful / denominator * 100 : 0).toFixed(1);
-
-  document.getElementById("successful").textContent = successful;
-  document.getElementById("failed").textContent = failed;
-  document.getElementById("completed").textContent = completed;
-
-  document.getElementById("successRate1X2").textContent =
-    "%" + (denominator1 ? successful1X2 / denominator1 * 100 : 0).toFixed(1);
-
-  document.getElementById("successful1X2").textContent = successful1X2;
-  document.getElementById("failed1X2").textContent = failed1X2;
-  document.getElementById("completed1X2").textContent = completed1X2;
-}
-
-/* =========================================================
-   ML MOTORU
-========================================================= */
-
-function normalizeMatchId(value) {
-  return String(value ?? "")
-    .trim()
-    .toLowerCase()
-    .replace(/^nba[-_:]?/, "");
-}
-
-function getMLPrediction(p) {
-  return p.prediction ?? p;
-}
-
-function getMLModels(p) {
-  return getMLPrediction(p).models ?? p.models ?? {};
-}
-
-function getMLEnsemble(p) {
-  const prediction = getMLPrediction(p);
-
-  if (prediction?.ensemble) return prediction.ensemble;
-  if (p?.ensemble) return p.ensemble;
-
-  const evaluated = p?.models?.Ensemble ?? prediction?.models?.Ensemble;
-
-  if (evaluated) {
+/* ML MOTOR */
+function getMLPrediction(p){return p.prediction??p}
+function getMLModels(p){return getMLPrediction(p).models??p.models??{}}
+function getMLEnsemble(p){
+  const prediction=getMLPrediction(p);
+  if(prediction?.ensemble)return prediction.ensemble;
+  if(p?.ensemble)return p.ensemble;
+  const evaluated=p?.models?.Ensemble??prediction?.models?.Ensemble;
+  if(evaluated){
     return {
-      homeScore: evaluated.predictedHome ?? evaluated.homeScore,
-      awayScore: evaluated.predictedAway ?? evaluated.awayScore,
-      totalScore: evaluated.predictedTotal ?? evaluated.totalScore,
-      winner: evaluated.predictedWinner ?? evaluated.winner,
-      actualWinner: evaluated.actualWinner,
-      winnerCorrect: evaluated.winnerCorrect,
-      totalLine: evaluated.totalLine,
-      totalDirection: evaluated.totalDirection
+      homeScore:evaluated.predictedHome??evaluated.homeScore,
+      awayScore:evaluated.predictedAway??evaluated.awayScore,
+      totalScore:evaluated.predictedTotal??evaluated.totalScore,
+      winner:evaluated.predictedWinner??evaluated.winner,
+      actualWinner:evaluated.actualWinner,
+      winnerCorrect:evaluated.winnerCorrect,
+      totalLine:evaluated.totalLine,
+      totalDirection:evaluated.totalDirection
     };
   }
-
   return {};
 }
-
-function getMLTeamName(p, side) {
-  const direct = side === "home"
-    ? p.homeTeam ?? p.home
-    : p.awayTeam ?? p.away;
-
-  if (direct) return String(direct);
-
-  const nested = p.teams?.[side];
-
-  if (typeof nested === "string") return nested;
-  if (nested?.name) return String(nested.name);
-
+function normalizeMatchId(value){return String(value??"").trim().toLowerCase().replace(/^nba[-_:]?/,"")}
+function getMLTeamName(p,side){
+  const direct=side==="home"?p.homeTeam??p.home:p.awayTeam??p.away;
+  if(direct)return String(direct);
+  const nested=p.teams?.[side];
+  if(typeof nested==="string")return nested;
+  if(nested?.name)return String(nested.name);
   return "-";
 }
-
-function normalizeWinner(winner) {
-  const value = String(winner ?? "").trim().toUpperCase();
-
-  if (["HOME", "HOME_WIN", "1", "MS1"].includes(value)) return "HOME";
-  if (["AWAY", "AWAY_WIN", "2", "MS2"].includes(value)) return "AWAY";
-
-  if ([
-    "DRAW", "TIE", "X", "0",
-    "BERABERLIK", "BERABERLİK"
-  ].includes(value)) return "TIE";
-
+function normalizeWinner(winner){
+  const value=String(winner??"").trim().toUpperCase();
+  if(["HOME","HOME_WIN","1","MS1"].includes(value))return "HOME";
+  if(["AWAY","AWAY_WIN","2","MS2"].includes(value))return "AWAY";
+  if(["DRAW","TIE","X","0","BERABERLIK","BERABERLİK"].includes(value))return "TIE";
   return value;
 }
-
-function mlWinnerShort(winner) {
-  const value = normalizeWinner(winner);
-
-  if (value === "HOME") return "MS1";
-  if (value === "AWAY") return "MS2";
-  if (value === "TIE") return "Beraberlik";
-
+function mlWinnerShort(winner){
+  const value=normalizeWinner(winner);
+  if(value==="HOME")return "MS1";
+  if(value==="AWAY")return "MS2";
+  if(value==="TIE")return "Beraberlik";
   return "Belirsiz";
 }
-
-function getMLConsensus(p) {
-  const models = getMLModels(p);
-
-  const votes = MODEL_NAMES
-    .map(name => models[name]?.winner ?? models[name]?.predictedWinner)
-    .filter(Boolean);
-
-  if (!votes.length) {
-    return { count: 0, total: 0, winner: null };
-  }
-
-  const counts = {};
-
-  votes.forEach(v => {
-    const n = normalizeWinner(v);
-    counts[n] = (counts[n] || 0) + 1;
-  });
-
-  const winner = Object.keys(counts)
-    .sort((a, b) => counts[b] - counts[a])[0];
-
-  return {
-    count: counts[winner],
-    total: votes.length,
-    winner
-  };
+function getMLConsensus(p){
+  const models=getMLModels(p);
+  const votes=MODEL_NAMES.map(name=>models[name]?.winner??models[name]?.predictedWinner).filter(Boolean);
+  if(!votes.length)return {count:0,total:0,winner:null};
+  const counts={};
+  votes.forEach(v=>{const n=normalizeWinner(v);counts[n]=(counts[n]||0)+1});
+  const winner=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  return {count:counts[winner],total:votes.length,winner};
 }
-
-function readActualScore(record, allowResultScore = false) {
-  if (!record) return null;
-
-  const home = number(
-    record.actualHomeScore ??
-    record.actual?.homeScore ??
-    record.result?.homeScore ??
-    (allowResultScore ? record.homeScore : null) ??
-    (allowResultScore ? record.score?.home : null)
-  );
-
-  const away = number(
-    record.actualAwayScore ??
-    record.actual?.awayScore ??
-    record.result?.awayScore ??
-    (allowResultScore ? record.awayScore : null) ??
-    (allowResultScore ? record.score?.away : null)
-  );
-
-  if (home === null || away === null) return null;
-
-  return { home, away };
+function readActualScore(record,allowResultScore=false){
+  if(!record)return null;
+  const home=number(record.actualHomeScore??record.actual?.homeScore??record.result?.homeScore??
+    (allowResultScore?record.homeScore:null)??(allowResultScore?record.score?.home:null));
+  const away=number(record.actualAwayScore??record.actual?.awayScore??record.result?.awayScore??
+    (allowResultScore?record.awayScore:null)??(allowResultScore?record.score?.away:null));
+  return home===null||away===null?null:{home,away};
 }
-
-function getMLActualScore(p) {
-  const direct = readActualScore(p, false);
-
-  if (direct) return direct;
-
-  const possibleIds = [
-    p.matchId,
-    p.matchKey,
-    p.sourceId,
-    p.id
-  ];
-
-  for (const value of possibleIds) {
-    const id = normalizeMatchId(value);
-
-    if (id && actualById.has(id)) {
-      const score = readActualScore(actualById.get(id), true);
-      if (score) return score;
+function getMLActualScore(p){
+  const direct=readActualScore(p,false);
+  if(direct)return direct;
+  const ids=[p.matchId,p.matchKey,p.sourceId,p.id].map(normalizeMatchId).filter(Boolean);
+  for(const id of ids){
+    if(actualById.has(id)){
+      const score=readActualScore(actualById.get(id),true);
+      if(score)return score;
     }
   }
-
   return null;
 }
-
-function actualWinnerFromScore(score) {
-  if (!score) return null;
-
-  if (score.home > score.away) return "HOME";
-  if (score.away > score.home) return "AWAY";
-
+function actualWinnerFromScore(score){
+  if(!score)return null;
+  if(score.home>score.away)return "HOME";
+  if(score.away>score.home)return "AWAY";
   return "TIE";
 }
-
-function getMLWinnerResult(model, p) {
-  const actual = getMLActualScore(p);
-
-  if (!actual || !model) return "pending";
-
-  if (typeof model.winnerCorrect === "boolean") {
-    return model.winnerCorrect ? "success" : "failed";
-  }
-
-  const predicted = model.winner ?? model.predictedWinner;
-
-  if (!predicted) return "pending";
-
-  return normalizeWinner(predicted) === actualWinnerFromScore(actual)
-    ? "success"
-    : "failed";
+function getMLWinnerResult(model,p){
+  const actual=getMLActualScore(p);
+  if(!actual||!model)return "pending";
+  if(typeof model.winnerCorrect==="boolean")return model.winnerCorrect?"success":"failed";
+  const predicted=model.winner??model.predictedWinner;
+  if(!predicted)return "pending";
+  return normalizeWinner(predicted)===actualWinnerFromScore(actual)?"success":"failed";
 }
-
-function getMLTotalResult(model, p) {
-  const actual = getMLActualScore(p);
-  const line = number(model?.totalLine) ?? number(p.totalLine);
-  const direction = String(model?.totalDirection ?? "").toUpperCase();
-
-  if (!actual || line === null || !direction) return "pending";
-
-  const total = actual.home + actual.away;
-
-  if (Math.abs(total - line) < 0.000001) return "push";
-
-  if (direction === "OVER") return total > line ? "success" : "failed";
-  if (direction === "UNDER") return total < line ? "success" : "failed";
-
+function getMLTotalResult(model,p){
+  const actual=getMLActualScore(p);
+  const line=number(model?.totalLine)??number(p.totalLine);
+  const direction=String(model?.totalDirection??"").toUpperCase();
+  if(!actual||line===null||!direction)return "pending";
+  const total=actual.home+actual.away;
+  if(Math.abs(total-line)<0.000001)return "push";
+  if(direction==="OVER")return total>line?"success":"failed";
+  if(direction==="UNDER")return total<line?"success":"failed";
   return "pending";
 }
-
-function resultClass(result) {
-  return result === "success"
-    ? "correct"
-    : result === "failed"
-      ? "incorrect"
-      : result === "push"
-        ? "push"
-        : "";
-}
-
-function resultLabel(result) {
-  return result === "success"
-    ? "✓ DOĞRU"
-    : result === "failed"
-      ? "✕ YANLIŞ"
-      : result === "push"
-        ? "＝ PUSH"
-        : "SONUÇ BEKLİYOR";
-}
-
-function directionText(direction) {
-  const value = String(direction ?? "").toUpperCase();
-
-  if (value === "OVER") return "ÜST";
-  if (value === "UNDER") return "ALT";
-
+function resultClass(result){return result==="success"?"correct":result==="failed"?"incorrect":result==="push"?"push":""}
+function resultLabel(result){return result==="success"?"✓ DOĞRU":result==="failed"?"✕ YANLIŞ":result==="push"?"＝ PUSH":"SONUÇ BEKLİYOR"}
+function directionText(direction){
+  const value=String(direction??"").toUpperCase();
+  if(value==="OVER")return "ÜST";
+  if(value==="UNDER")return "ALT";
   return "-";
 }
-
-function modelCard(name, m, p, isEnsemble = false) {
-  if (!m || !Object.keys(m).length) return "";
-
-  const winnerResult = getMLWinnerResult(m, p);
-  const totalResult = getMLTotalResult(m, p);
-
-  const line = number(m.totalLine) ?? number(p.totalLine);
-  const direction = directionText(m.totalDirection);
-  const lineText = line !== null
-    ? line.toFixed(1) + " " + direction
-    : "Barem yok";
-
-  return `
-    <div class="ml-model ${isEnsemble ? "ensemble" : ""}">
-      <div class="ml-model-name">${escapeHtml(isEnsemble ? "ENSEMBLE · ORTAK TAHMİN" : MODEL_LABELS[name] ?? name)}</div>
-
-      <div class="ml-model-score">
-        ${number(m.homeScore ?? m.predictedHome)?.toFixed(1) ?? "-"}
-        -
-        ${number(m.awayScore ?? m.predictedAway)?.toFixed(1) ?? "-"}
-      </div>
-
-      <div class="ml-note">
-        Tahmini toplam:
-        ${number(m.totalScore ?? m.predictedTotal)?.toFixed(1) ?? "-"}
-      </div>
-
-      <div class="ml-pick ${resultClass(winnerResult)}">
-        <span>MAÇ SONUCU</span>
-        <strong>${escapeHtml(mlWinnerShort(m.winner ?? m.predictedWinner))}</strong>
-        <small>${resultLabel(winnerResult)}</small>
-      </div>
-
-      <div class="ml-pick ${resultClass(totalResult)}">
-        <span>ALT / ÜST ${escapeHtml(lineText)}</span>
-        <strong>${escapeHtml(direction)}</strong>
-        <small>${resultLabel(totalResult)}</small>
-      </div>
-    </div>`;
+function modelCard(name,m,p,isEnsemble=false){
+  if(!m||!Object.keys(m).length)return "";
+  const winnerResult=getMLWinnerResult(m,p),totalResult=getMLTotalResult(m,p);
+  const line=number(m.totalLine)??number(p.totalLine),direction=directionText(m.totalDirection);
+  return `<div class="ml-model ${isEnsemble?"ensemble":""}">
+    <div class="ml-model-name">${escapeHtml(isEnsemble?"ENSEMBLE · ORTAK TAHMİN":MODEL_LABELS[name]??name)}</div>
+    <div class="ml-model-score">${number(m.homeScore??m.predictedHome)?.toFixed(1)??"-"} - ${number(m.awayScore??m.predictedAway)?.toFixed(1)??"-"}</div>
+    <div class="ml-note">Tahmini toplam: ${number(m.totalScore??m.predictedTotal)?.toFixed(1)??"-"}</div>
+    <div class="ml-pick ${resultClass(winnerResult)}"><span>MAÇ SONUCU</span><strong>${escapeHtml(mlWinnerShort(m.winner??m.predictedWinner))}</strong><small>${resultLabel(winnerResult)}</small></div>
+    <div class="ml-pick ${resultClass(totalResult)}"><span>ALT / ÜST ${escapeHtml(line!==null?line.toFixed(1)+" "+direction:"Barem yok")}</span><strong>${escapeHtml(direction)}</strong><small>${resultLabel(totalResult)}</small></div>
+  </div>`;
 }
-
-function buildMLDetails(p) {
-  const models = getMLModels(p);
-  const ensemble = getMLEnsemble(p);
-  const consensus = getMLConsensus(p);
-  const actual = getMLActualScore(p);
-
-  const isHistorical = p.predictionType === "historical_backtest";
-  const line = number(p.totalLine);
-
-  let cards = "";
-
-  for (const name of MODEL_NAMES) {
-    cards += modelCard(name, models[name], p);
-  }
-
-  cards += modelCard("Ensemble", ensemble, p, true);
-
-  const hasPrediction = cards.length > 0;
-
-  return `
-    <div class="details">
-
-      ${hasPrediction ? `
-        <div class="detail-title">🤖 Model tahminleri</div>
-        <div class="ml-model-grid">${cards}</div>
-
-        <div class="ml-consensus">
-          MODEL UZLAŞMASI:
-          ${consensus.count}/${consensus.total}
-          ·
-          ${consensus.winner ? escapeHtml(mlWinnerShort(consensus.winner)) : "Yeterli veri yok"}
-        </div>
-      ` : `
-        <div class="empty">
-          Bu maç için henüz ML tahmini bulunmuyor.
-          Maç ve gerçek skor bilgisi kaynak veriden gösteriliyor.
-        </div>
-      `}
-
-      ${line !== null ? `
-        <div class="detail-top">
-          <div class="detail-box">
-            <div class="detail-label">Sistemin baremi</div>
-            <div class="detail-value">${line.toFixed(1)}</div>
-          </div>
-          <div class="detail-box">
-            <div class="detail-label">Barem yöntemi</div>
-            <div class="detail-value">Geçmiş maç ortalaması</div>
-          </div>
-          <div class="detail-box">
-            <div class="detail-label">Barem örneklemi</div>
-            <div class="detail-value">${p.totalLineInfo?.historyCount ?? "-"}</div>
-          </div>
-        </div>
-      ` : ""}
-
-      ${actual ? `
-        <div class="detail-title">Gerçekleşen maç skoru</div>
-
-        <div class="detail-top">
-          <div class="detail-box">
-            <div class="detail-label">Ev sahibi</div>
-            <div class="detail-value">${actual.home}</div>
-          </div>
-          <div class="detail-box">
-            <div class="detail-label">Deplasman</div>
-            <div class="detail-value">${actual.away}</div>
-          </div>
-          <div class="detail-box">
-            <div class="detail-label">Gerçek toplam</div>
-            <div class="detail-value">${actual.home + actual.away}</div>
-          </div>
-        </div>
-      ` : ""}
-
-      <div class="detail-top">
-        <div class="detail-box">
-          <div class="detail-label">Eğitim örneklemi</div>
-          <div class="detail-value">${p.trainingSamplesBeforeMatch ?? "-"}</div>
-        </div>
-        <div class="detail-box">
-          <div class="detail-label">Model sayısı</div>
-          <div class="detail-value">${p.modelCount ?? consensus.total}</div>
-        </div>
-        <div class="detail-box">
-          <div class="detail-label">Tahmin türü</div>
-          <div class="detail-value">${isHistorical ? "Geçmiş backtest" : "Gelecek maç"}</div>
-        </div>
-      </div>
-
-    </div>`;
+function buildMLDetails(p){
+  const models=getMLModels(p),ensemble=getMLEnsemble(p),consensus=getMLConsensus(p),actual=getMLActualScore(p);
+  const isHistorical=p.predictionType==="historical_backtest",line=number(p.totalLine);
+  let cards="";
+  for(const name of MODEL_NAMES)cards+=modelCard(name,models[name],p);
+  cards+=modelCard("Ensemble",ensemble,p,true);
+  const hasModels=Boolean(cards);
+  return `<div class="details">
+    <div class="detail-title">🤖 Model tahminleri</div>
+    ${hasModels?`<div class="ml-model-grid">${cards}</div><div class="ml-consensus">MODEL UZLAŞMASI: ${consensus.count}/${consensus.total} · ${consensus.winner?escapeHtml(mlWinnerShort(consensus.winner)):"Yeterli veri yok"}</div>`:`<div class="empty">Bu maç için ML tahmini oluşturulmamış.</div>`}
+    ${line!==null?`<div class="detail-top">
+      <div class="detail-box"><div class="detail-label">Sistemin baremi</div><div class="detail-value">${line.toFixed(1)}</div></div>
+      <div class="detail-box"><div class="detail-label">Barem yöntemi</div><div class="detail-value">Geçmiş maç ortalaması</div></div>
+      <div class="detail-box"><div class="detail-label">Barem örneklemi</div><div class="detail-value">${p.totalLineInfo?.historyCount??"-"}</div></div>
+    </div>`:""}
+    ${actual?`<div class="detail-title">Gerçekleşen maç skoru</div><div class="detail-top">
+      <div class="detail-box"><div class="detail-label">Ev sahibi</div><div class="detail-value">${actual.home}</div></div>
+      <div class="detail-box"><div class="detail-label">Deplasman</div><div class="detail-value">${actual.away}</div></div>
+      <div class="detail-box"><div class="detail-label">Gerçek toplam</div><div class="detail-value">${actual.home+actual.away}</div></div>
+    </div>`:""}
+    <div class="detail-top">
+      <div class="detail-box"><div class="detail-label">Eğitim örneklemi</div><div class="detail-value">${p.trainingSamplesBeforeMatch??"-"}</div></div>
+      <div class="detail-box"><div class="detail-label">Model sayısı</div><div class="detail-value">${p.modelCount??consensus.total}</div></div>
+      <div class="detail-box"><div class="detail-label">Maç türü</div><div class="detail-value">${isHistorical?"Geçmiş maç":"Gelecek maç"}</div></div>
+    </div>
+  </div>`;
 }
-
-function createMLCard(p) {
-  const ensemble = getMLEnsemble(p);
-  const consensus = getMLConsensus(p);
-  const actual = getMLActualScore(p);
-  const hasActual = actual !== null;
-
-  const predictedHome = number(ensemble.homeScore ?? ensemble.predictedHome);
-  const predictedAway = number(ensemble.awayScore ?? ensemble.predictedAway);
-
-  const winnerResult = hasActual
-    ? getMLWinnerResult(ensemble, p)
-    : "pending";
-
-  const totalResult = hasActual
-    ? getMLTotalResult(ensemble, p)
-    : "pending";
-
-  const line = number(ensemble.totalLine) ?? number(p.totalLine);
-  const direction = directionText(ensemble.totalDirection);
-
-  function pickClass(result) {
-    return result === "success"
-      ? "success"
-      : result === "failed"
-        ? "fail"
-        : result === "push"
-          ? "push"
-          : "pending";
-  }
-
-  const scoreClass = winnerResult === "success"
-    ? "correct"
-    : winnerResult === "failed"
-      ? "incorrect"
-      : "";
-
-  const totalPrediction = line !== null && direction !== "-"
-    ? direction + " " + line.toFixed(1)
-    : "Alt/Üst tahmini yok";
-
-  const winnerPrediction = mlWinnerShort(
-    ensemble.winner ?? ensemble.predictedWinner
+function createMLCard(p){
+  const ensemble=getMLEnsemble(p),consensus=getMLConsensus(p),actual=getMLActualScore(p),hasActual=actual!==null;
+  const predictedHome=number(ensemble.homeScore??ensemble.predictedHome),predictedAway=number(ensemble.awayScore??ensemble.predictedAway);
+  const hasPrediction=Boolean(
+    predictedHome!==null||predictedAway!==null||
+    ensemble.winner||ensemble.predictedWinner||
+    number(ensemble.totalLine)!==null||
+    Object.keys(getMLModels(p)).length
   );
-
-  const hasPrediction = Object.keys(ensemble).length > 0 ||
-    MODEL_NAMES.some(name => Object.keys(getMLModels(p)[name] ?? {}).length > 0);
-
-  const card = document.createElement("div");
-
-  card.className = "match-card" + (hasActual ? "" : " pending-card");
-
-  card.innerHTML = `
-    <div class="match-head" role="button" tabindex="0" aria-expanded="false">
-
-      <div class="match-time">
-        <strong>${escapeHtml(getTime(p) || "🏀")}</strong>
-        <span>${escapeHtml(p.league ?? "NBA")}</span>
-      </div>
-
-      <div class="teams">
-        <div class="team-row">
-          <span class="team-name">${escapeHtml(getMLTeamName(p, "home"))}</span>
-          <span class="score ${hasActual ? scoreClass : "empty"}">${hasActual ? actual.home : "-"}</span>
-        </div>
-
-        <div class="team-row">
-          <span class="team-name">${escapeHtml(getMLTeamName(p, "away"))}</span>
-          <span class="score ${hasActual ? scoreClass : "empty"}">${hasActual ? actual.away : "-"}</span>
-        </div>
-      </div>
-
-      <div class="prediction-box">
-        <div class="prediction-market">TAHMİNLER</div>
-
-        ${hasPrediction ? `
-          <div class="ml-main-predictions">
-
-            ${line !== null && direction !== "-" ? `
-              <div>
-                <div class="ml-main-label">ALT / ÜST</div>
-                <div class="ml-main-pick ${pickClass(totalResult)}">
-                  ${escapeHtml(totalPrediction)}
-                  ${totalResult === "success" ? "✓" : totalResult === "failed" ? "✕" : totalResult === "push" ? "＝" : ""}
-                </div>
-              </div>
-            ` : ""}
-
-            <div>
-              <div class="ml-main-label">MS TAHMİNİ</div>
-              <div class="ml-main-pick ${pickClass(winnerResult)}">
-                ${escapeHtml(winnerPrediction)}
-                ${winnerResult === "success" ? "✓" : winnerResult === "failed" ? "✕" : winnerResult === "push" ? "＝" : ""}
-              </div>
-            </div>
-
-          </div>
-
-          <div class="prediction-1x2">
-            <strong>SKOR: ${predictedHome !== null ? predictedHome.toFixed(1) : "-"} - ${predictedAway !== null ? predictedAway.toFixed(1) : "-"}</strong>
-          </div>
-
-          <div class="prediction-1x2">
-            <strong>UZLAŞMA: ${consensus.count}/${consensus.total}</strong>
-          </div>
-        ` : `
-          <div class="prediction pending">ML tahmini yok</div>
-        `}
-
-        <span class="expand-icon">▼</span>
-      </div>
-
+  const winnerResult=hasActual?getMLWinnerResult(ensemble,p):"pending";
+  const totalResult=hasActual?getMLTotalResult(ensemble,p):"pending";
+  const line=number(ensemble.totalLine)??number(p.totalLine),direction=directionText(ensemble.totalDirection);
+  function pickClass(result){return result==="success"?"success":result==="failed"?"fail":result==="push"?"push":"pending"}
+  const scoreClass=winnerResult==="success"?"correct":winnerResult==="failed"?"incorrect":"";
+  const totalPrediction=line!==null&&direction!=="-"?direction+" "+line.toFixed(1):"Alt/Üst tahmini yok";
+  const winnerPrediction=mlWinnerShort(ensemble.winner??ensemble.predictedWinner);
+  const card=document.createElement("div");
+  card.className="match-card"+(hasActual?"":" pending-card");
+  card.innerHTML=`<div class="match-head" role="button" tabindex="0" aria-expanded="false">
+    <div class="match-time"><strong>${escapeHtml(getTime(p)||"🏀")}</strong><span>${escapeHtml(p.league??"NBA")}</span></div>
+    <div class="teams">
+      <div class="team-row"><span class="team-name">${escapeHtml(getMLTeamName(p,"home"))}</span><span class="score ${hasActual?scoreClass:"empty"}">${hasActual?actual.home:"-"}</span></div>
+      <div class="team-row"><span class="team-name">${escapeHtml(getMLTeamName(p,"away"))}</span><span class="score ${hasActual?scoreClass:"empty"}">${hasActual?actual.away:"-"}</span></div>
     </div>
-
-    ${buildMLDetails(p)}
-  `;
-
-  const head = card.querySelector(".match-head");
-
-  function toggle() {
-    const open = card.classList.toggle("open");
-    head.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
-  head.addEventListener("click", toggle);
-
-  head.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      toggle();
-    }
-  });
-
+    <div class="prediction-box">
+      <div class="prediction-market">${hasPrediction?"TAHMİNLER":"MODEL TAHMİNİ YOK"}</div>
+      <div class="ml-main-predictions">
+        ${hasPrediction&&line!==null&&direction!=="-"?`<div><div class="ml-main-label">ALT / ÜST</div><div class="ml-main-pick ${pickClass(totalResult)}">${escapeHtml(totalPrediction)} ${totalResult==="success"?"✓":totalResult==="failed"?"✕":totalResult==="push"?"＝":""}</div></div>`:""}
+        ${hasPrediction?`<div><div class="ml-main-label">MS TAHMİNİ</div><div class="ml-main-pick ${pickClass(winnerResult)}">${escapeHtml(winnerPrediction)} ${winnerResult==="success"?"✓":winnerResult==="failed"?"✕":winnerResult==="push"?"＝":""}</div></div>`:`<div class="ml-main-pick pending">${hasActual?"Maç tamamlandı":"Tahmin oluşturulmadı"}</div>`}
+      </div>
+      ${hasPrediction?`<div class="prediction-1x2"><strong>SKOR: ${predictedHome!==null?predictedHome.toFixed(1):"-"} - ${predictedAway!==null?predictedAway.toFixed(1):"-"}</strong></div><div class="prediction-1x2"><strong>UZLAŞMA: ${consensus.count}/${consensus.total}</strong></div>`:""}
+      <span class="expand-icon">▼</span>
+    </div>
+  </div>${buildMLDetails(p)}`;
+  const head=card.querySelector(".match-head");
+  function toggle(){const open=card.classList.toggle("open");head.setAttribute("aria-expanded",open?"true":"false")}
+  head.addEventListener("click",toggle);
+  head.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();toggle()}});
+  return card;
+}
+function createClassicCard(p){
+  const status=getStatus(p),home=p.home??p.homeTeam??"-",away=p.away??p.awayTeam??"-";
+  const homeScore=number(p.homeScore),awayScore=number(p.awayScore),hasScore=homeScore!==null&&awayScore!==null,x2=get1X2(p);
+  const card=document.createElement("div");card.className="match-card";
+  if(status==="pending")card.classList.add("pending-card");
+  card.innerHTML=`<div class="match-head" role="button" tabindex="0" aria-expanded="false">
+    <div class="match-time"><strong>${escapeHtml(getTime(p)||"🏀")}</strong><span>${escapeHtml(p.league??"")}</span></div>
+    <div class="teams">
+      <div class="team-row"><span class="team-name">${escapeHtml(home)}</span><span class="score ${hasScore?"":"empty"}">${hasScore?homeScore:"-"}</span></div>
+      <div class="team-row"><span class="team-name">${escapeHtml(away)}</span><span class="score ${hasScore?"":"empty"}">${hasScore?awayScore:"-"}</span></div>
+    </div>
+    <div class="prediction-box"><div class="prediction-market">${escapeHtml(statusText(status))}</div><div class="prediction ${predictionClass(status)}">${escapeHtml(predictionText(p))}</div>${x2?oneXTwoBadge(p):""}<span class="expand-icon">▼</span></div>
+  </div>${buildClassicDetails(p)}`;
+  const head=card.querySelector(".match-head");
+  function toggle(){const open=card.classList.toggle("open");head.setAttribute("aria-expanded",open?"true":"false")}
+  head.addEventListener("click",toggle);
+  head.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();toggle()}});
   return card;
 }
 
-function createClassicCard(p) {
-  const status = getStatus(p);
-  const home = p.home ?? p.homeTeam ?? "-";
-  const away = p.away ?? p.awayTeam ?? "-";
-
-  const homeScore = number(p.homeScore);
-  const awayScore = number(p.awayScore);
-
-  const hasScore = homeScore !== null && awayScore !== null;
-  const x2 = get1X2(p);
-
-  const card = document.createElement("div");
-  card.className = "match-card";
-
-  if (status === "pending") card.classList.add("pending-card");
-
-  card.innerHTML = `
-    <div class="match-head" role="button" tabindex="0" aria-expanded="false">
-
-      <div class="match-time">
-        <strong>${escapeHtml(getTime(p) || "🏀")}</strong>
-        <span>${escapeHtml(p.league ?? "")}</span>
-      </div>
-
-      <div class="teams">
-        <div class="team-row">
-          <span class="team-name">${escapeHtml(home)}</span>
-          <span class="score ${hasScore ? "" : "empty"}">${hasScore ? homeScore : "-"}</span>
-        </div>
-
-        <div class="team-row">
-          <span class="team-name">${escapeHtml(away)}</span>
-          <span class="score ${hasScore ? "" : "empty"}">${hasScore ? awayScore : "-"}</span>
-        </div>
-      </div>
-
-      <div class="prediction-box">
-        <div class="prediction-market">${escapeHtml(statusText(status))}</div>
-        <div class="prediction ${predictionClass(status)}">${escapeHtml(predictionText(p))}</div>
-        ${x2 ? oneXTwoBadge(p) : ""}
-        <span class="expand-icon">▼</span>
-      </div>
-
-    </div>
-
-    ${buildClassicDetails(p)}
-  `;
-
-  const head = card.querySelector(".match-head");
-
-  function toggle() {
-    const open = card.classList.toggle("open");
-    head.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
-  head.addEventListener("click", toggle);
-
-  head.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      toggle();
-    }
+/* FİLTRELER */
+function filterPredictions(){
+  const date=dateFilter.value,league=leagueFilter.value,status=statusFilter.value;
+  if(engine==="classic")return predictions.filter(p=>{
+    if(date&&getDate(p)!==date)return false;
+    if(league!=="all"&&String(p.league??"").toLowerCase()!==league.toLowerCase())return false;
+    if(status!=="all"&&getStatus(p)!==status)return false;
+    return true;
   });
 
-  return card;
-}
+  const period=mlPeriodFilter.value,model=mlModelFilter.value;
+  return mlPredictions.filter(p=>{
+    if(date&&getDate(p)!==date)return false;
+    if(league!=="all"&&String(p.league??"").toLowerCase()!==league.toLowerCase())return false;
+    if(period!=="all"&&p.predictionType!==period)return false;
 
-/* =========================================================
-   FİLTRELER
-========================================================= */
-
-function filterPredictions() {
-  const date = dateFilter.value;
-  const league = leagueFilter.value;
-  const status = statusFilter.value;
-
-  if (engine === "classic") {
-    return predictions.filter(p => {
-      if (date && getDate(p) !== date) return false;
-
-      if (
-        league !== "all" &&
-        String(p.league ?? "").toLowerCase() !== league.toLowerCase()
-      ) return false;
-
-      if (status !== "all" && getStatus(p) !== status) return false;
-
-      return true;
-    });
-  }
-
-  const period = mlPeriodFilter.value;
-  const model = mlModelFilter.value;
-
-  return mlPredictions.filter(p => {
-    if (date && getDate(p) !== date) return false;
-
-    if (
-      league !== "all" &&
-      String(p.league ?? "").toLowerCase() !== league.toLowerCase()
-    ) return false;
-
-    if (period !== "all" && p.predictionType !== period) return false;
-
-    if (model === "Ensemble") {
-      const ensemble = getMLEnsemble(p);
-
-      if (!ensemble?.winner && !ensemble?.predictedWinner) return false;
-    } else if (model !== "all" && !getMLModels(p)?.[model]) {
+    if(model==="Ensemble"){
+      const ensemble=getMLEnsemble(p);
+      if(!ensemble?.winner&&!ensemble?.predictedWinner)return false;
+    }else if(model!=="all"&&!getMLModels(p)?.[model]){
       return false;
     }
 
-    const actual = getMLActualScore(p);
+    const actual=getMLActualScore(p);
+    if(status==="pending"&&actual!==null)return false;
 
-    if (status === "pending" && actual !== null) return false;
-
-    if (status !== "all" && status !== "pending") {
-      if (actual === null) return false;
-
-      const selected = model === "all" || model === "Ensemble"
-        ? getMLEnsemble(p)
-        : getMLModels(p)[model];
-
-      if (!selected) return false;
-
-      const wr = getMLWinnerResult(selected, p);
-      const tr = getMLTotalResult(selected, p);
-
-      if (status === "success" && wr !== "success" && tr !== "success") {
-        return false;
-      }
-
-      if (status === "failed" && wr !== "failed" && tr !== "failed") {
-        return false;
-      }
-
-      if (status === "push" && wr !== "push" && tr !== "push") {
-        return false;
-      }
+    if(status!=="all"&&status!=="pending"){
+      if(actual===null)return false;
+      const selected=model==="all"||model==="Ensemble"?getMLEnsemble(p):getMLModels(p)[model];
+      if(!selected)return false;
+      const wr=getMLWinnerResult(selected,p),tr=getMLTotalResult(selected,p);
+      if(status==="success"&&wr!=="success"&&tr!=="success")return false;
+      if(status==="failed"&&wr!=="failed"&&tr!=="failed")return false;
+      if(status==="push"&&wr!=="push"&&tr!=="push")return false;
     }
-
     return true;
   });
 }
-
-function setDefaultDate() {
-  const source = engine === "ml"
-    ? mlPredictions
-    : predictions;
-
-  const dates = [
-    ...new Set(source.map(getDate).filter(Boolean))
-  ].sort();
-
-  if (!dates.length) {
-    dateFilter.value = "";
-    return;
-  }
-
-  const today = todayString();
-
-  dateFilter.value = dates.includes(today)
-    ? today
-    : dates[dates.length - 1];
+function setDefaultDate(){
+  const source=engine==="ml"?mlPredictions:predictions;
+  const dates=[...new Set(source.map(getDate).filter(Boolean))].sort();
+  if(!dates.length){dateFilter.value="";return}
+  const today=todayString();
+  dateFilter.value=dates.includes(today)?today:dates[dates.length-1];
 }
-
-function render() {
-  if (engine === "classic") updateClassicSummary();
-
-  const filtered = filterPredictions().sort((a, b) => {
-    const da = getDate(a);
-    const db = getDate(b);
-
-    const ta = a.utcDate ?? (da + "T" + (a.time ?? "00:00"));
-    const tb = b.utcDate ?? (db + "T" + (b.time ?? "00:00"));
-
+function render(){
+  if(engine==="classic")updateClassicSummary();
+  const filtered=filterPredictions().sort((a,b)=>{
+    const da=getDate(a),db=getDate(b);
+    const ta=a.utcDate??(da+"T"+(a.time??"00:00"));
+    const tb=b.utcDate??(db+"T"+(b.time??"00:00"));
     return String(ta).localeCompare(String(tb));
   });
-
-  content.innerHTML = "";
-
-  matchCount.textContent = filtered.length + " maç";
-
-  dateTitle.textContent = dateFilter.value
-    ? formatDate(dateFilter.value)
-    : "Maçlar";
-
-  if (!filtered.length) {
-    content.innerHTML = `
-      <div class="empty">
-        🏀 Bu tarihte filtrelere uygun maç bulunamadı.
-      </div>`;
+  content.innerHTML="";
+  matchCount.textContent=filtered.length+" maç";
+  dateTitle.textContent=dateFilter.value?formatDate(dateFilter.value):"Maçlar";
+  if(!filtered.length){
+    content.innerHTML='<div class="empty">🏀 Bu tarihte filtrelere uygun maç bulunamadı.</div>';
     return;
   }
-
-  const list = document.createElement("div");
-  list.className = "matches";
-
-  for (const p of filtered) {
-    list.appendChild(
-      engine === "ml"
-        ? createMLCard(p)
-        : createClassicCard(p)
-    );
-  }
-
+  const list=document.createElement("div");
+  list.className="matches";
+  for(const p of filtered)list.appendChild(engine==="ml"?createMLCard(p):createClassicCard(p));
   content.appendChild(list);
 }
 
-/* =========================================================
-   ML BAŞARI PANELİ
-========================================================= */
-
-function buildMLPerformance() {
-  const target = document.getElementById("mlPerformance");
-
-  const records = [
-    ...(Array.isArray(mlResults?.backtestHistory)
-      ? mlResults.backtestHistory
-      : []),
-
-    ...(Array.isArray(mlResults?.history)
-      ? mlResults.history
-      : [])
+/* ML MS BAŞARI PANELİ */
+function buildMLPerformance(){
+  const target=document.getElementById("mlPerformance");
+  const records=[
+    ...(Array.isArray(mlResults?.backtestHistory)?mlResults.backtestHistory:[]),
+    ...(Array.isArray(mlResults?.history)?mlResults.history:[])
   ];
 
-  const unique = new Map();
-
-  for (const p of records) {
-    const id = normalizeMatchId(p.matchId ?? p.matchKey);
-
-    const fallback = [
-      getDate(p),
-      getMLTeamName(p, "home").toLowerCase(),
-      getMLTeamName(p, "away").toLowerCase()
-    ].join("|");
-
-    const key = id || fallback;
-
-    if (!unique.has(key)) {
-      unique.set(key, p);
-    } else if (
-      !getMLActualScore(unique.get(key)) &&
-      getMLActualScore(p)
-    ) {
-      unique.set(key, p);
-    }
+  const unique=new Map();
+  for(const p of records){
+    const id=normalizeMatchId(p.matchId??p.matchKey??p.sourceId??p.id);
+    const fallback=[getDate(p),getMLTeamName(p,"home").toLowerCase(),getMLTeamName(p,"away").toLowerCase()].join("|");
+    const key=id||fallback;
+    if(!unique.has(key))unique.set(key,p);
+    else if(!getMLActualScore(unique.get(key))&&getMLActualScore(p))unique.set(key,p);
   }
 
-  let correct = 0;
-  let incorrect = 0;
-
-  for (const p of unique.values()) {
-    const ensemble = getMLEnsemble(p);
-    const actual = getMLActualScore(p);
-
-    if (!actual) continue;
-
-    const result = getMLWinnerResult(ensemble, p);
-
-    if (result === "success") correct++;
-    else if (result === "failed") incorrect++;
+  let correct=0,incorrect=0;
+  for(const p of unique.values()){
+    const ensemble=getMLEnsemble(p);
+    const actual=getMLActualScore(p);
+    if(!actual)continue;
+    const result=getMLWinnerResult(ensemble,p);
+    if(result==="success")correct++;
+    else if(result==="failed")incorrect++;
   }
 
-  const total = correct + incorrect;
-  const rate = total
-    ? (correct / total * 100).toFixed(1)
-    : "0.0";
+  const total=correct+incorrect;
+  const rate=total?(correct/total*100).toFixed(1):"0.0";
 
-  target.innerHTML = `
+  target.innerHTML=`
     <div class="ml-success-rate">%${rate}</div>
-
-    <div class="ml-success-label">
-      ENSEMBLE MS BAŞARISI
-    </div>
-
+    <div class="ml-success-label">ENSEMBLE MS BAŞARISI</div>
     <div class="ml-success-panel">
-      <div class="ml-success-item">
-        <strong style="color:var(--green)">${correct}</strong>
-        <span>Doğru MS</span>
-      </div>
-
-      <div class="ml-success-item">
-        <strong style="color:var(--red)">${incorrect}</strong>
-        <span>Yanlış MS</span>
-      </div>
-
-      <div class="ml-success-item">
-        <strong>${total}</strong>
-        <span>Biten maç</span>
-      </div>
+      <div class="ml-success-item"><strong style="color:var(--green)">${correct}</strong><span>Doğru MS</span></div>
+      <div class="ml-success-item"><strong style="color:var(--red)">${incorrect}</strong><span>Yanlış MS</span></div>
+      <div class="ml-success-item"><strong>${total}</strong><span>Biten maç</span></div>
     </div>
-
-    <div class="ml-success-note">
-      Tamamlanmış maçların Ensemble MS1, MS2 ve beraberlik tahminleri
-      gerçek sonuçlarla karşılaştırılır. Beraberlik tahminleri de hesaba katılır.
-    </div>`;
+    <div class="ml-success-note">Tamamlanmış maçların Ensemble MS1, MS2 ve beraberlik tahminleri gerçek sonuçlarla karşılaştırılır. Beraberlik tahminleri de hesaba katılır.</div>`;
 }
 
-/* =========================================================
-   DOSYA YÜKLEME
-========================================================= */
-
-async function fetchJSON(path) {
-  const response = await fetch(path + CACHE_KEY, {
-    cache: "no-store"
-  });
-
-  if (!response.ok) {
-    throw new Error(path + " alınamadı (HTTP " + response.status + ")");
-  }
-
+/* DOSYA YÜKLEME */
+async function fetchJSON(path){
+  const response=await fetch(path+CACHE_KEY,{cache:"no-store"});
+  if(!response.ok)throw new Error(path+" alınamadı (HTTP "+response.status+")");
   return response.json();
 }
-
-async function loadClassic() {
-  const data = await fetchJSON("predictions.json");
-
-  const raw = Array.isArray(data)
-    ? data
-    : Array.isArray(data.predictions)
-      ? data.predictions
-      : [];
-
-  predictions = raw.filter(p => {
-    const league = String(p.league ?? "").trim().toLowerCase();
-
-    return league !== "euroleague" && league !== "eurocup";
+async function loadClassic(){
+  const data=await fetchJSON("predictions.json");
+  const raw=Array.isArray(data)?data:(Array.isArray(data.predictions)?data.predictions:[]);
+  predictions=raw.filter(p=>{
+    const league=String(p.league??"").trim().toLowerCase();
+    return league!=="euroleague"&&league!=="eurocup";
   });
 }
 
-/*
-  ID eşleştirmesi:
-  basketball.json:
-    id       = nba-401909922
-    sourceId = 401909922
-
-  ML:
-    matchId  = 401909922
-
-  Üçü de normalize edilerek aynı maçta birleştirilir.
-*/
-
-function addActualRecord(record) {
-  if (!record) return;
-
-  const ids = [
-    record.matchId,
-    record.matchKey,
-    record.sourceId,
-    record.id
-  ];
-
-  for (const value of ids) {
-    const id = normalizeMatchId(value);
-
-    if (id) {
-      actualById.set(id, record);
-    }
-  }
+function isBasketballMatchFinished(match){
+  if(match.played===true||match.isFinished===true)return true;
+  const status=String(match.status??"").trim().toLowerCase();
+  const finishedStatuses=["final","finished","completed","ended","ft","full_time","full time"];
+  if(finishedStatuses.includes(status))return true;
+  return number(match.homeScore)!==null&&number(match.awayScore)!==null;
 }
 
-async function loadML() {
-  const [
-    basketballData,
-    predictionData,
-    resultData
-  ] = await Promise.all([
+function addActualRecord(record){
+  if(!record)return;
+  const ids=[record.matchId,record.matchKey,record.sourceId,record.id]
+    .map(normalizeMatchId).filter(Boolean);
+  for(const id of ids)actualById.set(id,record);
+}
+
+async function loadML(){
+  const [basketballData,predictionData,resultData]=await Promise.all([
     fetchJSON("data/basketball.json"),
     fetchJSON("ml-predictions.json"),
     fetchJSON("ml-results.json")
   ]);
 
-  mlMeta = predictionData;
-  mlResults = resultData;
+  mlMeta=predictionData;
+  mlResults=resultData;
 
-  const rawBasketball = Array.isArray(basketballData.matches)
-    ? basketballData.matches
-    : [];
+  const sourceMatches=Array.isArray(basketballData.matches)?basketballData.matches:[];
+  const rawPredictions=Array.isArray(predictionData.predictions)?predictionData.predictions:[];
 
-  const rawPredictions = Array.isArray(predictionData.predictions)
-    ? predictionData.predictions
-    : [];
+  if(!sourceMatches.length){
+    throw new Error("data/basketball.json içinde maç bulunamadı.");
+  }
 
-  actualById = new Map();
+  basketballMatches=sourceMatches.filter(match=>
+    String(match.league??"NBA").toUpperCase()==="NBA"
+  );
 
-  /*
-    Önce gerçek maç verilerini kaydet.
-    Böylece ML tahmini olmasa da skor bulunabilir.
-  */
+  /* Tahminleri maç ID'sine göre eşleştir. */
+  const predictionById=new Map();
 
-  for (const match of rawBasketball) {
+  for(const prediction of rawPredictions){
+    if(String(prediction.league??"NBA").toUpperCase()!=="NBA")continue;
+
+    const ids=[prediction.matchId,prediction.matchKey,prediction.sourceId,prediction.id]
+      .map(normalizeMatchId).filter(Boolean);
+
+    for(const id of ids){
+      if(!predictionById.has(id)){
+        predictionById.set(id,prediction);
+      }else{
+        const existing=predictionById.get(id);
+        if(!getMLActualScore(existing)&&getMLActualScore(prediction)){
+          predictionById.set(id,prediction);
+        }
+      }
+    }
+  }
+
+  /* Gerçek skorların ana kaynağı basketball.json. */
+  actualById=new Map();
+
+  for(const list of [resultData.backtestHistory,resultData.history]){
+    if(!Array.isArray(list))continue;
+    for(const item of list)addActualRecord(item);
+  }
+
+  for(const match of basketballMatches){
     addActualRecord(match);
   }
 
   /*
-    Sonuç dosyasındaki geçmiş kayıtları da ekle.
-  */
+   * basketball.json içindeki bütün maçları temel al.
+   * ML tahmini varsa eşleştir; yoksa maç yine listede kalır.
+   */
+  const mergedMatches=[];
+  const usedPredictionIds=new Set();
 
-  for (const list of [
-    resultData.backtestHistory,
-    resultData.history
-  ]) {
-    if (!Array.isArray(list)) continue;
+  for(const match of basketballMatches){
+    const ids=[match.sourceId,match.id]
+      .map(normalizeMatchId).filter(Boolean);
 
-    for (const item of list) {
-      addActualRecord(item);
-    }
-  }
-
-  /*
-    ML tahminlerini ID üzerinden eşleştir.
-  */
-
-  const predictionMap = new Map();
-
-  for (const p of rawPredictions) {
-    if (String(p.league ?? "NBA").toUpperCase() !== "NBA") {
-      continue;
-    }
-
-    if (!["upcoming", "historical_backtest"].includes(p.predictionType)) {
-      continue;
-    }
-
-    const ids = [
-      p.matchId,
-      p.matchKey,
-      p.sourceId,
-      p.id
-    ];
-
-    for (const value of ids) {
-      const id = normalizeMatchId(value);
-
-      if (id) {
-        predictionMap.set(id, p);
-      }
-    }
-  }
-
-  /*
-    Ana kaynak basketball.json.
-    Her maç listede kalır.
-    ML tahmini varsa üzerine eklenir.
-  */
-
-  basketballMatches = rawBasketball.filter(match => {
-    return String(match.league ?? "NBA").toUpperCase() === "NBA";
-  });
-
-  mlPredictions = basketballMatches.map(match => {
-    const ids = [
-      match.sourceId,
-      match.id
-    ];
-
-    let prediction = null;
-
-    for (const value of ids) {
-      const id = normalizeMatchId(value);
-
-      if (id && predictionMap.has(id)) {
-        prediction = predictionMap.get(id);
+    let prediction=null;
+    for(const id of ids){
+      if(predictionById.has(id)){
+        prediction=predictionById.get(id);
         break;
       }
     }
 
-    const merged = {
+    if(prediction){
+      const predictionIds=[prediction.matchId,prediction.matchKey,prediction.sourceId,prediction.id]
+        .map(normalizeMatchId).filter(Boolean);
+      predictionIds.forEach(id=>usedPredictionIds.add(id));
+    }
+
+    const finished=isBasketballMatchFinished(match);
+
+    const merged={
+      ...(prediction??{}),
       ...match,
-      ...(prediction || {})
+
+      /* Maç kimliği ve maç bilgileri her zaman ana kaynaktan gelir. */
+      id:match.id,
+      sourceId:match.sourceId,
+      matchId:prediction?.matchId??match.sourceId??match.id,
+      matchKey:prediction?.matchKey??match.sourceId??match.id,
+
+      league:match.league??"NBA",
+      date:match.date??match.utcDate,
+      utcDate:match.utcDate??prediction?.utcDate,
+      homeTeam:match.homeTeam??prediction?.homeTeam??prediction?.home,
+      awayTeam:match.awayTeam??prediction?.awayTeam??prediction?.away,
+      homeScore:match.homeScore,
+      awayScore:match.awayScore,
+      played:finished,
+      status:match.status,
+
+      predictionType:finished?"historical_backtest":"upcoming",
+      models:prediction?.models??{},
+      ensemble:prediction?.ensemble??null,
+      prediction:prediction?.prediction??null,
+      totalLine:prediction?.totalLine??null,
+      totalLineInfo:prediction?.totalLineInfo??null,
+      trainingSamplesBeforeMatch:prediction?.trainingSamplesBeforeMatch??null,
+      modelCount:prediction?.modelCount??0
     };
 
-    /*
-      Gerçek maç verisi her zaman korunur.
-      Tahmin dosyasındaki olası boş alanlar gerçek veriyi ezemez.
-    */
+    mergedMatches.push(merged);
+  }
 
-    merged.id = match.id;
-    merged.sourceId = match.sourceId;
-    merged.homeTeam = match.homeTeam;
-    merged.awayTeam = match.awayTeam;
-    merged.date = match.date;
-    merged.utcDate = match.utcDate;
-    merged.homeScore = match.homeScore;
-    merged.awayScore = match.awayScore;
-    merged.played = match.played;
-    merged.status = match.status;
-    merged.league = match.league || "NBA";
-
-    merged.matchId =
-      prediction?.matchId ??
-      match.sourceId ??
-      match.id;
-
-    merged.predictionType = prediction
-      ? prediction.predictionType
-      : match.played === true
-        ? "historical_backtest"
-        : "upcoming";
-
-    merged.hasMLPrediction = Boolean(prediction);
-
-    return merged;
-  });
+  mlPredictions=mergedMatches;
 
   buildMLPerformance();
+
+  console.log("NBA ML verileri yüklendi:",{
+    kaynakMac: basketballMatches.length,
+    tahminliMac: mergedMatches.filter(p=>Object.keys(getMLModels(p)).length>0||Object.keys(getMLEnsemble(p)).length>0).length,
+    tahminsizMac: mergedMatches.filter(p=>Object.keys(getMLModels(p)).length===0&&Object.keys(getMLEnsemble(p)).length===0).length,
+    bitmisMac: mergedMatches.filter(p=>getMLActualScore(p)!==null).length,
+    gelecekMac: mergedMatches.filter(p=>getMLActualScore(p)===null).length
+  });
 }
 
-/* =========================================================
-   MOTOR DEĞİŞTİRME
-========================================================= */
+/* MOTOR DEĞİŞTİRME */
+async function switchEngine(next){
+  engine=next;
+  document.getElementById("classicBtn").classList.toggle("active",engine==="classic");
+  document.getElementById("mlBtn").classList.toggle("active",engine==="ml");
+  document.getElementById("classicSummary").classList.toggle("hidden",engine!=="classic");
+  document.getElementById("mlSummary").classList.toggle("hidden",engine!=="ml");
+  document.getElementById("mlTypeFilter").classList.toggle("hidden",engine!=="ml");
+  document.getElementById("headerSubtitle").textContent=engine==="ml"
+    ?"NBA · RANDOM FOREST · XGBOOST · LIGHTGBM · CATBOOST · ENSEMBLE"
+    :"NEXUS · KLASİK MAÇ ANALİZİ";
 
-async function switchEngine(next) {
-  engine = next;
+  statusFilter.value="all";
+  content.innerHTML='<div class="loading">🏀 Veriler yükleniyor...</div>';
 
-  document.getElementById("classicBtn")
-    .classList.toggle("active", engine === "classic");
-
-  document.getElementById("mlBtn")
-    .classList.toggle("active", engine === "ml");
-
-  document.getElementById("classicSummary")
-    .classList.toggle("hidden", engine !== "classic");
-
-  document.getElementById("mlSummary")
-    .classList.toggle("hidden", engine !== "ml");
-
-  document.getElementById("mlTypeFilter")
-    .classList.toggle("hidden", engine !== "ml");
-
-  document.getElementById("headerSubtitle").textContent =
-    engine === "ml"
-      ? "NBA · RANDOM FOREST · XGBOOST · LIGHTGBM · CATBOOST · ENSEMBLE"
-      : "NEXUS · KLASİK MAÇ ANALİZİ";
-
-  statusFilter.value = "all";
-
-  content.innerHTML = `
-    <div class="loading">🏀 Veriler yükleniyor...</div>`;
-
-  try {
-    if (engine === "classic") {
-      await loadClassic();
-    } else {
-      await loadML();
-    }
+  try{
+    if(engine==="classic")await loadClassic();
+    else await loadML();
 
     setDefaultDate();
     render();
-
-  } catch (error) {
+  }catch(error){
     console.error(error);
+    content.innerHTML=`<div class="error">
+      Veri yüklenirken hata oluştu: ${escapeHtml(error.message)}
+      <br><br>
+      ${engine==="ml"
+        ?"data/basketball.json, ml-predictions.json ve ml-results.json dosyalarının basketbol klasöründe bulunduğunu kontrol et."
+        :"predictions.json dosyasını kontrol et."}
+    </div>`;
 
-    content.innerHTML = `
-      <div class="error">
-        Veri yüklenirken hata oluştu:
-        ${escapeHtml(error.message)}
-        <br><br>
-        ${
-          engine === "ml"
-            ? "data/basketball.json, ml-predictions.json ve ml-results.json dosyalarının doğru klasörde bulunduğunu kontrol et."
-            : "predictions.json dosyasını kontrol et."
-        }
-      </div>`;
-
-    if (engine === "ml") {
-      document.getElementById("mlPerformance").innerHTML = `
-        <div class="error">MS başarı oranı yüklenemedi.</div>`;
+    if(engine==="ml"){
+      document.getElementById("mlPerformance").innerHTML='<div class="error">MS başarı oranı yüklenemedi.</div>';
     }
   }
 }
 
-/* =========================================================
-   OLAYLAR
-========================================================= */
-
-document.getElementById("classicBtn")
-  .addEventListener("click", () => switchEngine("classic"));
-
-document.getElementById("mlBtn")
-  .addEventListener("click", () => switchEngine("ml"));
-
-dateFilter.addEventListener("change", render);
-leagueFilter.addEventListener("change", render);
-statusFilter.addEventListener("change", render);
-mlPeriodFilter.addEventListener("change", render);
-mlModelFilter.addEventListener("change", render);
+document.getElementById("classicBtn").addEventListener("click",()=>switchEngine("classic"));
+document.getElementById("mlBtn").addEventListener("click",()=>switchEngine("ml"));
+dateFilter.addEventListener("change",render);
+leagueFilter.addEventListener("change",render);
+statusFilter.addEventListener("change",render);
+mlPeriodFilter.addEventListener("change",render);
+mlModelFilter.addEventListener("change",render);
 
 switchEngine("classic");
+</script>
+
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").catch(error=>console.error("Service Worker kaydedilemedi:",error));
+  });
+}
+</script>
+</body>
+</html>
