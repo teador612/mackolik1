@@ -327,7 +327,7 @@ window.SPORT_TOTO_DATA = {
       {"number":15,"home":"Como","away":"Cremonese","result":"2"},
     ],
     "20": [
-      {"number":1,"home":"Galatasaray","away":"Çaykur Rizespor","result":null},
+      {"number":1,"home":"Galatasaray","away":"Çaykur Rizespor","result":"1"},
       {"number":2,"home":"Tümosan Konyaspor","away":"Gaziantep FK","result":null},
       {"number":3,"home":"Amed Sportif Faaliyetler","away":"Corendon Alanyaspor","result":null},
       {"number":4,"home":"İstanbul Başakşehir","away":"Fenerbahçe","result":null},
