@@ -5546,50 +5546,6 @@
       "predictionCreatedAt": "2026-11-28T01:19:43.706178+00:00"
     },
     {
-      "matchId": "401937096",
-      "date": "2026-12-06",
-      "utcDate": "2026-12-06T20:30Z",
-      "league": "NBA",
-      "homeTeam": "Houston Rockets",
-      "awayTeam": "Phoenix Suns",
-      "predictionType": "upcoming",
-      "trainingSamplesBeforeMatch": 427,
-      "trainingCutoff": "2026-12-06T20:30:00+00:00",
-      "models": {
-        "RandomForest": {
-          "homeScore": 114.8,
-          "awayScore": 103.2,
-          "totalScore": 218.0,
-          "winner": "HOME"
-        },
-        "XGBoost": {
-          "homeScore": 113.6,
-          "awayScore": 102.6,
-          "totalScore": 216.2,
-          "winner": "HOME"
-        },
-        "LightGBM": {
-          "homeScore": 110.9,
-          "awayScore": 102.3,
-          "totalScore": 213.2,
-          "winner": "HOME"
-        },
-        "CatBoost": {
-          "homeScore": 111.9,
-          "awayScore": 105.4,
-          "totalScore": 217.3,
-          "winner": "HOME"
-        }
-      },
-      "ensemble": {
-        "homeScore": 112.8,
-        "awayScore": 103.4,
-        "totalScore": 216.2,
-        "winner": "HOME"
-      },
-      "predictionCreatedAt": "2026-11-29T05:54:11.376949+00:00"
-    },
-    {
       "matchId": "401937097",
       "date": "2026-12-06",
       "utcDate": "2026-12-06T22:00Z",
@@ -9463,12 +9419,12 @@
     }
   ],
   "history": [],
-  "updatedAt": "2026-12-06T15:32:04.753848+00:00",
+  "updatedAt": "2026-12-07T00:10:55.865671+00:00",
   "source": "basketball.json + ml-predictions.json",
   "league": "NBA",
   "summary": {
     "totalEvaluatedMatches": 0,
-    "pendingMatches": 215,
+    "pendingMatches": 214,
     "newlyEvaluatedMatches": 0,
     "newPredictionsAdded": 0,
     "missingSourceMatches": 0,
@@ -47992,106 +47948,196 @@
           "winnerCorrect": false
         }
       }
+    },
+    {
+      "matchId": "401937096",
+      "date": "2026-12-06",
+      "utcDate": "2026-12-06T20:30Z",
+      "homeTeam": "Houston Rockets",
+      "awayTeam": "Phoenix Suns",
+      "predictionType": "historical_backtest",
+      "trainingSamplesBeforeMatch": 470,
+      "trainingCutoff": "2026-12-06T20:30:00+00:00",
+      "status": "evaluated",
+      "evaluatedAt": "2026-12-07T00:10:55.861684+00:00",
+      "actual": {
+        "homeScore": 121.0,
+        "awayScore": 110.0,
+        "totalScore": 231.0,
+        "winner": "HOME"
+      },
+      "models": {
+        "RandomForest": {
+          "predictedHome": 112.6,
+          "predictedAway": 105.1,
+          "predictedTotal": 217.7,
+          "actualHome": 121.0,
+          "actualAway": 110.0,
+          "actualTotal": 231.0,
+          "homeError": 8.4,
+          "awayError": 4.9,
+          "totalError": 13.3,
+          "predictedWinner": "HOME",
+          "actualWinner": "HOME",
+          "winnerCorrect": true
+        },
+        "XGBoost": {
+          "predictedHome": 111.5,
+          "predictedAway": 101.3,
+          "predictedTotal": 212.8,
+          "actualHome": 121.0,
+          "actualAway": 110.0,
+          "actualTotal": 231.0,
+          "homeError": 9.5,
+          "awayError": 8.7,
+          "totalError": 18.2,
+          "predictedWinner": "HOME",
+          "actualWinner": "HOME",
+          "winnerCorrect": true
+        },
+        "LightGBM": {
+          "predictedHome": 112.8,
+          "predictedAway": 103.9,
+          "predictedTotal": 216.7,
+          "actualHome": 121.0,
+          "actualAway": 110.0,
+          "actualTotal": 231.0,
+          "homeError": 8.2,
+          "awayError": 6.1,
+          "totalError": 14.3,
+          "predictedWinner": "HOME",
+          "actualWinner": "HOME",
+          "winnerCorrect": true
+        },
+        "CatBoost": {
+          "predictedHome": 112.9,
+          "predictedAway": 103.7,
+          "predictedTotal": 216.6,
+          "actualHome": 121.0,
+          "actualAway": 110.0,
+          "actualTotal": 231.0,
+          "homeError": 8.1,
+          "awayError": 6.3,
+          "totalError": 14.4,
+          "predictedWinner": "HOME",
+          "actualWinner": "HOME",
+          "winnerCorrect": true
+        },
+        "Ensemble": {
+          "predictedHome": 112.5,
+          "predictedAway": 103.5,
+          "predictedTotal": 216.0,
+          "actualHome": 121.0,
+          "actualAway": 110.0,
+          "actualTotal": 231.0,
+          "homeError": 8.5,
+          "awayError": 6.5,
+          "totalError": 15.0,
+          "predictedWinner": "HOME",
+          "actualWinner": "HOME",
+          "winnerCorrect": true
+        }
+      }
     }
   ],
   "backtestSummary": {
-    "totalHistoricalCandidates": 430,
-    "totalEvaluatedMatches": 430,
-    "newlyEvaluatedMatches": 0,
+    "totalHistoricalCandidates": 431,
+    "totalEvaluatedMatches": 431,
+    "newlyEvaluatedMatches": 1,
     "alreadyEvaluatedMatches": 430,
     "missingSourceMatches": 0,
     "unfinishedMatches": 0,
     "invalidPredictions": 0,
     "migratedLegacyRecords": 0,
-    "removedHistoricalPending": 0,
+    "removedHistoricalPending": 1,
     "modelCount": 5
   },
   "backtestMetrics": {
     "RandomForest": {
-      "matches": 430,
-      "homeMAE": 9.963,
-      "awayMAE": 9.927,
-      "totalMAE": 15.403,
-      "winnerCorrect": 256,
-      "winnerAccuracy": 59.53,
-      "totalWithin5": 21.16,
-      "totalWithin10": 39.53
+      "matches": 431,
+      "homeMAE": 9.96,
+      "awayMAE": 9.915,
+      "totalMAE": 15.398,
+      "winnerCorrect": 257,
+      "winnerAccuracy": 59.63,
+      "totalWithin5": 21.11,
+      "totalWithin10": 39.44
     },
     "XGBoost": {
-      "matches": 430,
-      "homeMAE": 10.283,
-      "awayMAE": 10.141,
-      "totalMAE": 15.982,
-      "winnerCorrect": 258,
-      "winnerAccuracy": 60.0,
-      "totalWithin5": 19.3,
-      "totalWithin10": 38.14
+      "matches": 431,
+      "homeMAE": 10.281,
+      "awayMAE": 10.138,
+      "totalMAE": 15.987,
+      "winnerCorrect": 259,
+      "winnerAccuracy": 60.09,
+      "totalWithin5": 19.26,
+      "totalWithin10": 38.05
     },
     "LightGBM": {
-      "matches": 430,
-      "homeMAE": 10.366,
-      "awayMAE": 10.324,
-      "totalMAE": 16.156,
-      "winnerCorrect": 253,
-      "winnerAccuracy": 58.84,
-      "totalWithin5": 18.84,
-      "totalWithin10": 37.91
+      "matches": 431,
+      "homeMAE": 10.361,
+      "awayMAE": 10.315,
+      "totalMAE": 16.151,
+      "winnerCorrect": 254,
+      "winnerAccuracy": 58.93,
+      "totalWithin5": 18.79,
+      "totalWithin10": 37.82
     },
     "CatBoost": {
-      "matches": 430,
-      "homeMAE": 10.057,
-      "awayMAE": 9.889,
-      "totalMAE": 15.362,
-      "winnerCorrect": 252,
-      "winnerAccuracy": 58.6,
-      "totalWithin5": 21.86,
-      "totalWithin10": 40.23
+      "matches": 431,
+      "homeMAE": 10.053,
+      "awayMAE": 9.881,
+      "totalMAE": 15.36,
+      "winnerCorrect": 253,
+      "winnerAccuracy": 58.7,
+      "totalWithin5": 21.81,
+      "totalWithin10": 40.14
     },
     "Ensemble": {
-      "matches": 430,
-      "homeMAE": 10.081,
-      "awayMAE": 9.955,
-      "totalMAE": 15.58,
-      "winnerCorrect": 256,
-      "winnerAccuracy": 59.53,
-      "totalWithin5": 19.77,
-      "totalWithin10": 39.53
+      "matches": 431,
+      "homeMAE": 10.077,
+      "awayMAE": 9.947,
+      "totalMAE": 15.579,
+      "winnerCorrect": 257,
+      "winnerAccuracy": 59.63,
+      "totalWithin5": 19.72,
+      "totalWithin10": 39.44
     }
   },
   "backtestRankings": [
     {
       "model": "CatBoost",
-      "matches": 430,
-      "totalMAE": 15.362,
-      "winnerAccuracy": 58.6,
+      "matches": 431,
+      "totalMAE": 15.36,
+      "winnerAccuracy": 58.7,
       "rank": 1
     },
     {
       "model": "RandomForest",
-      "matches": 430,
-      "totalMAE": 15.403,
-      "winnerAccuracy": 59.53,
+      "matches": 431,
+      "totalMAE": 15.398,
+      "winnerAccuracy": 59.63,
       "rank": 2
     },
     {
       "model": "Ensemble",
-      "matches": 430,
-      "totalMAE": 15.58,
-      "winnerAccuracy": 59.53,
+      "matches": 431,
+      "totalMAE": 15.579,
+      "winnerAccuracy": 59.63,
       "rank": 3
     },
     {
       "model": "XGBoost",
-      "matches": 430,
-      "totalMAE": 15.982,
-      "winnerAccuracy": 60.0,
+      "matches": 431,
+      "totalMAE": 15.987,
+      "winnerAccuracy": 60.09,
       "rank": 4
     },
     {
       "model": "LightGBM",
-      "matches": 430,
-      "totalMAE": 16.156,
-      "winnerAccuracy": 58.84,
+      "matches": 431,
+      "totalMAE": 16.151,
+      "winnerAccuracy": 58.93,
       "rank": 5
     }
   ]
