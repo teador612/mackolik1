@@ -1,7 +1,7 @@
 /* Otomatik oluşturulan Spor Toto verisi. */
 window.SPORT_TOTO_DATA = {
   season: "2026-2027",
-  currentWeek: 20,
+  currentWeek: 21,
   weeks: {
     "1": [
       {"number":1,"home":"Galatasaray","away":"Çorum FK","result":"X"},
@@ -343,12 +343,29 @@ window.SPORT_TOTO_DATA = {
       {"number":14,"home":"T. Hotspur","away":"Arsenal","result":"X"},
       {"number":15,"home":"A. Madrid","away":"R. Betis","result":"2"},
     ],
+    "21": [
+      {"number":1,"home":"AEK Athens","away":"Galatasaray","result":null},
+      {"number":2,"home":"AS Roma","away":"Sporting Lizbon","result":null},
+      {"number":3,"home":"Aston Villa","away":"Paris Saint Germain","result":null},
+      {"number":4,"home":"Barcelona","away":"Manchester City","result":null},
+      {"number":5,"home":"Manchester Utd.","away":"Leipzig","result":null},
+      {"number":6,"home":"Napoli","away":"Club Brugge","result":null},
+      {"number":7,"home":"Real Betis","away":"Como 1907","result":null},
+      {"number":8,"home":"Arsenal","away":"Real Madrid","result":null},
+      {"number":9,"home":"B. Dortmund","away":"Inter","result":null},
+      {"number":10,"home":"LASK","away":"Fenerbahçe","result":null},
+      {"number":11,"home":"PSV","away":"Atletico Madrid","result":null},
+      {"number":12,"home":"RC Lens","away":"Bodo Glimt","result":null},
+      {"number":13,"home":"Stuttgart","away":"Lille","result":null},
+      {"number":14,"home":"B. Leverkusen","away":"Beşiktaş","result":null},
+      {"number":15,"home":"Trabzonspor","away":"Jablonec","result":null},
+    ],
   }
 };
 
 window.SPORT_TOTO_META = {
   season: "2026-2027",
-  currentWeek: 20,
+  currentWeek: 21,
   matchesPerWeek: 15,
   historyDays: 60,
   exactOdds: true,
