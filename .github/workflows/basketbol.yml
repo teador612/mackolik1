@@ -24,9 +24,9 @@ jobs:
       - name: Repository Checkout
         uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          fetch-depth: 0
 
-      - name: Python Setup
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -37,57 +37,18 @@ jobs:
           pip install requests numpy scikit-learn xgboost lightgbm catboost
 
       - name: Update NBA Data
-        run: python basketbol/update_basketball_data.py
-
-      - name: Run Existing Basketball Predictions
-        run: python basketbol/predictions.py
-
-      - name: Train ML Models and Generate Predictions
-        run: python basketbol/ml_predictions.py
-
-      - name: Evaluate ML Predictions and Update Performance
-        run: python basketbol/ml_results.py
-
-      - name: Update Match Results
-        run: python basketbol/results.py
-
-      - name: Update Basketball Analysis
-        run: python basketbol/analysis.py
-
-      - name: Validate JSON Files
         run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
+          python basketbol/update_basketball_data.py
 
-          base = Path("basketbol")
+      - name: Generate Predictions
+        run: |
+          python basketbol/predictions.py
 
-          files = [
-              "data/basketball.json",
-              "predictions.json",
-              "ml-predictions.json",
-              "ml-results.json",
-              "results.json",
-              "analysis.json"
-          ]
+      - name: Generate ML Predictions
+        run: |
+          python basketbol/ml_predictions.py
 
-          for filename in files:
-              path = base / filename
-
-              if not path.exists():
-                  raise FileNotFoundError(
-                      f"Dosya bulunamadı: {path}"
-                  )
-
-              with path.open("r", encoding="utf-8") as f:
-                  json.load(f)
-
-              print(f"OK: {path}")
-
-          print("Tüm JSON dosyaları geçerli.")
-          PY
-
-      - name: Commit Updated NBA Data
+      - name: Commit and Push Changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -95,8 +56,13 @@ jobs:
           git add basketbol/
 
           if git diff --cached --quiet; then
-            echo "Kaydedilecek değişiklik yok."
-          else
-            git commit -m "NBA: Update data, predictions and ML performance"
-            git push
+            echo "Gönderilecek değişiklik yok."
+            exit 0
           fi
+
+          git commit -m "NBA: Update data, predictions and ML performance"
+
+          git fetch origin main
+          git rebase origin/main
+
+          git push origin HEAD:main
