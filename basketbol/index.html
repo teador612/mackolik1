@@ -342,11 +342,6 @@ function getTime(p){
 
 /* =========================================================
    MAÇ TAMAMLANMA KONTROLÜ
-
-   ÖNEMLİ:
-   Skor alanlarının dolu olması maçın bittiği anlamına gelmez.
-   Bazı veri kaynakları başlamamış maçlara 0-0 yazabilir.
-   Bu nedenle yalnızca açık bitiş bilgileri kullanılır.
 ========================================================= */
 
 function isBasketballMatchFinished(match){
@@ -734,25 +729,11 @@ function readActualScore(record,allowResultScore=false){
   return {home,away};
 }
 
-/*
- * GERÇEK SKOR KONTROLÜ
- *
- * 1. Upcoming maçın skorunu hiçbir zaman gerçek sonuç sayma.
- * 2. Açıkça oynanmamış olarak işaretlenmiş maçı sonuçlandırma.
- * 3. Önce açık actualHomeScore / actualAwayScore alanlarını kontrol et.
- * 4. Normal homeScore / awayScore alanlarını yalnızca bitmiş maçta kullan.
- */
-
 function getMLActualScore(p){
   if(!p)return null;
-
-  // Gelecek maçlar gerçek skor üretemez.
   if(p.predictionType==="upcoming")return null;
-
-  // Kaynak açıkça oynanmamış diyorsa skorunu kullanma.
   if(p.played===false&&!isBasketballMatchFinished(p))return null;
 
-  // Prediction/result yapısındaki açık gerçek skor alanları.
   const direct=readActualScore(p,false);
 
   if(direct)return direct;
@@ -769,12 +750,10 @@ function getMLActualScore(p){
 
     if(!record)continue;
 
-    // Açık actual alanları gerçek sonuç verisidir.
     const explicitActual=readActualScore(record,false);
 
     if(explicitActual)return explicitActual;
 
-    // Normal skor alanları için maçın bitmiş olması şart.
     if(!isBasketballMatchFinished(record))continue;
 
     const score=readActualScore(record,true);
@@ -782,7 +761,6 @@ function getMLActualScore(p){
     if(score)return score;
   }
 
-  // Kendi normal skorunu yalnızca bitmişse kullan.
   if(isBasketballMatchFinished(p)){
     return readActualScore(p,true);
   }
@@ -1152,20 +1130,9 @@ function filterPredictions(){
   });
 }
 
+/* Varsayılan tarih: her zaman bugünün tarihi. */
 function setDefaultDate(){
-  const source=engine==="ml"?mlPredictions:predictions;
-  const dates=[...new Set(source.map(getDate).filter(Boolean))].sort();
-
-  if(!dates.length){
-    dateFilter.value="";
-    return;
-  }
-
-  const today=todayString();
-
-  dateFilter.value=dates.includes(today)
-    ?today
-    :dates[dates.length-1];
+  dateFilter.value=todayString();
 }
 
 function render(){
@@ -1305,12 +1272,6 @@ async function loadClassic(){
   });
 }
 
-/*
- * Bir kaydı gerçek skor eşleştirme haritasına ekler.
- * Kaynak maçlar için yalnızca bitmiş olanlar eklenir.
- * Sonuç dosyalarındaki açık actual skor alanları korunur.
- */
-
 function addActualRecord(record){
   if(!record)return;
 
@@ -1356,8 +1317,6 @@ async function loadML(){
     String(match.league??"NBA").toUpperCase()==="NBA"
   );
 
-  /* Tahminleri maç ID'sine göre eşleştir. */
-
   const predictionById=new Map();
 
   for(const prediction of rawPredictions){
@@ -1386,14 +1345,6 @@ async function loadML(){
     }
   }
 
-  /*
-   * GERÇEK SKOR HARİTASI
-   *
-   * Önce sonuç dosyalarındaki backtest kayıtları eklenir.
-   * Ardından yalnızca tamamlanmış kaynak maçlar eklenir.
-   * Gelecek maçlar bu haritaya kesinlikle eklenmez.
-   */
-
   actualById=new Map();
 
   for(const list of [
@@ -1412,11 +1363,6 @@ async function loadML(){
       addActualRecord(match);
     }
   }
-
-  /*
-   * basketball.json içindeki bütün NBA maçlarını temel al.
-   * ML tahmini varsa eşleştir; yoksa maç yine listede kalır.
-   */
 
   const mergedMatches=[];
 
