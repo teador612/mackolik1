@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T22:07:25.303000+00:00",
+  "updatedAt": "2026-12-10T13:00:38.152564+00:00",
   "source": "basketball.json",
   "league": "NBA",
   "predictionMethod": "walk_forward",
@@ -11,8 +11,8 @@
     "CatBoost"
   ],
   "deduplication": {
-    "originalRecords": 765,
-    "uniqueRecords": 765,
+    "originalRecords": 771,
+    "uniqueRecords": 771,
     "removedDuplicates": 0,
     "method": "normalized_match_id"
   },
@@ -58,20 +58,20 @@
     "status": "trained"
   },
   "diagnostics": {
-    "totalRecords": 765,
-    "uniqueRecords": 765,
+    "totalRecords": 771,
+    "uniqueRecords": 771,
     "removedDuplicates": 0,
-    "nbaMatches": 765,
+    "nbaMatches": 771,
     "finishedMatches": 536,
-    "upcomingMatches": 228,
+    "upcomingMatches": 234,
     "historicalCandidates": 536,
     "historicalPredicted": 443,
-    "upcomingPredicted": 228,
+    "upcomingPredicted": 234,
     "skippedInsufficientHistory": 53,
     "skippedInsufficientTraining": 40,
     "skippedInsufficientLineHistory": 0,
-    "todayUTC": "2026-12-09",
-    "upcomingCandidates": 228
+    "todayUTC": "2026-12-10",
+    "upcomingCandidates": 234
   },
   "predictions": [
     {
@@ -49460,14 +49460,416 @@
           "winner": "AWAY"
         }
       }
+    },
+    {
+      "matchId": "401910299",
+      "sourceMatchId": "401910299",
+      "date": "2027-01-09",
+      "utcDate": "2027-01-09T22:00Z",
+      "league": "NBA",
+      "homeTeam": "Cleveland Cavaliers",
+      "awayTeam": "Denver Nuggets",
+      "predictionType": "upcoming",
+      "trainingSamplesBeforeMatch": 483,
+      "trainingCutoff": "2027-01-09T22:00:00+00:00",
+      "modelCount": 4,
+      "totalLine": 222.0,
+      "totalLineInfo": {
+        "method": "previous_nba_matches_average",
+        "historyCount": 50,
+        "historyAverage": 221.82
+      },
+      "actualHomeScore": null,
+      "actualAwayScore": null,
+      "actualTotal": null,
+      "actualWinner": null,
+      "prediction": {
+        "models": {
+          "RandomForest": {
+            "homeScore": 112.8,
+            "awayScore": 113.5,
+            "totalScore": 226.3,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "AWAY"
+          },
+          "XGBoost": {
+            "homeScore": 111.4,
+            "awayScore": 113.0,
+            "totalScore": 224.4,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "AWAY"
+          },
+          "LightGBM": {
+            "homeScore": 112.7,
+            "awayScore": 112.5,
+            "totalScore": 225.2,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "HOME"
+          },
+          "CatBoost": {
+            "homeScore": 113.2,
+            "awayScore": 113.3,
+            "totalScore": 226.5,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "AWAY"
+          }
+        },
+        "ensemble": {
+          "homeScore": 112.5,
+          "awayScore": 113.1,
+          "totalScore": 225.6,
+          "totalLine": 222.0,
+          "totalDirection": "OVER",
+          "winner": "AWAY"
+        }
+      }
+    },
+    {
+      "matchId": "401910300",
+      "sourceMatchId": "401910300",
+      "date": "2027-01-09",
+      "utcDate": "2027-01-09T23:00Z",
+      "league": "NBA",
+      "homeTeam": "Brooklyn Nets",
+      "awayTeam": "Houston Rockets",
+      "predictionType": "upcoming",
+      "trainingSamplesBeforeMatch": 483,
+      "trainingCutoff": "2027-01-09T23:00:00+00:00",
+      "modelCount": 4,
+      "totalLine": 222.0,
+      "totalLineInfo": {
+        "method": "previous_nba_matches_average",
+        "historyCount": 50,
+        "historyAverage": 221.82
+      },
+      "actualHomeScore": null,
+      "actualAwayScore": null,
+      "actualTotal": null,
+      "actualWinner": null,
+      "prediction": {
+        "models": {
+          "RandomForest": {
+            "homeScore": 112.3,
+            "awayScore": 114.8,
+            "totalScore": 227.1,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "AWAY"
+          },
+          "XGBoost": {
+            "homeScore": 112.4,
+            "awayScore": 114.5,
+            "totalScore": 226.9,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "AWAY"
+          },
+          "LightGBM": {
+            "homeScore": 112.2,
+            "awayScore": 112.2,
+            "totalScore": 224.4,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "TIE"
+          },
+          "CatBoost": {
+            "homeScore": 114.5,
+            "awayScore": 113.8,
+            "totalScore": 228.3,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "HOME"
+          }
+        },
+        "ensemble": {
+          "homeScore": 112.8,
+          "awayScore": 113.8,
+          "totalScore": 226.6,
+          "totalLine": 222.0,
+          "totalDirection": "OVER",
+          "winner": "AWAY"
+        }
+      }
+    },
+    {
+      "matchId": "401910301",
+      "sourceMatchId": "401910301",
+      "date": "2027-01-10",
+      "utcDate": "2027-01-10T00:00Z",
+      "league": "NBA",
+      "homeTeam": "Indiana Pacers",
+      "awayTeam": "Milwaukee Bucks",
+      "predictionType": "upcoming",
+      "trainingSamplesBeforeMatch": 483,
+      "trainingCutoff": "2027-01-10T00:00:00+00:00",
+      "modelCount": 4,
+      "totalLine": 222.0,
+      "totalLineInfo": {
+        "method": "previous_nba_matches_average",
+        "historyCount": 50,
+        "historyAverage": 221.82
+      },
+      "actualHomeScore": null,
+      "actualAwayScore": null,
+      "actualTotal": null,
+      "actualWinner": null,
+      "prediction": {
+        "models": {
+          "RandomForest": {
+            "homeScore": 116.5,
+            "awayScore": 110.6,
+            "totalScore": 227.1,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "HOME"
+          },
+          "XGBoost": {
+            "homeScore": 116.0,
+            "awayScore": 110.8,
+            "totalScore": 226.8,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "HOME"
+          },
+          "LightGBM": {
+            "homeScore": 112.0,
+            "awayScore": 112.2,
+            "totalScore": 224.2,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "AWAY"
+          },
+          "CatBoost": {
+            "homeScore": 116.2,
+            "awayScore": 109.3,
+            "totalScore": 225.5,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "HOME"
+          }
+        },
+        "ensemble": {
+          "homeScore": 115.2,
+          "awayScore": 110.7,
+          "totalScore": 225.9,
+          "totalLine": 222.0,
+          "totalDirection": "OVER",
+          "winner": "HOME"
+        }
+      }
+    },
+    {
+      "matchId": "401910302",
+      "sourceMatchId": "401910302",
+      "date": "2027-01-10",
+      "utcDate": "2027-01-10T01:30Z",
+      "league": "NBA",
+      "homeTeam": "Golden State Warriors",
+      "awayTeam": "Chicago Bulls",
+      "predictionType": "upcoming",
+      "trainingSamplesBeforeMatch": 483,
+      "trainingCutoff": "2027-01-10T01:30:00+00:00",
+      "modelCount": 4,
+      "totalLine": 222.0,
+      "totalLineInfo": {
+        "method": "previous_nba_matches_average",
+        "historyCount": 50,
+        "historyAverage": 221.82
+      },
+      "actualHomeScore": null,
+      "actualAwayScore": null,
+      "actualTotal": null,
+      "actualWinner": null,
+      "prediction": {
+        "models": {
+          "RandomForest": {
+            "homeScore": 117.1,
+            "awayScore": 108.5,
+            "totalScore": 225.6,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "HOME"
+          },
+          "XGBoost": {
+            "homeScore": 119.0,
+            "awayScore": 107.0,
+            "totalScore": 226.0,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "HOME"
+          },
+          "LightGBM": {
+            "homeScore": 120.8,
+            "awayScore": 105.8,
+            "totalScore": 226.6,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "HOME"
+          },
+          "CatBoost": {
+            "homeScore": 115.5,
+            "awayScore": 110.4,
+            "totalScore": 225.9,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "HOME"
+          }
+        },
+        "ensemble": {
+          "homeScore": 118.1,
+          "awayScore": 107.9,
+          "totalScore": 226.0,
+          "totalLine": 222.0,
+          "totalDirection": "OVER",
+          "winner": "HOME"
+        }
+      }
+    },
+    {
+      "matchId": "401910303",
+      "sourceMatchId": "401910303",
+      "date": "2027-01-10",
+      "utcDate": "2027-01-10T03:00Z",
+      "league": "NBA",
+      "homeTeam": "Portland Trail Blazers",
+      "awayTeam": "Charlotte Hornets",
+      "predictionType": "upcoming",
+      "trainingSamplesBeforeMatch": 483,
+      "trainingCutoff": "2027-01-10T03:00:00+00:00",
+      "modelCount": 4,
+      "totalLine": 222.0,
+      "totalLineInfo": {
+        "method": "previous_nba_matches_average",
+        "historyCount": 50,
+        "historyAverage": 221.82
+      },
+      "actualHomeScore": null,
+      "actualAwayScore": null,
+      "actualTotal": null,
+      "actualWinner": null,
+      "prediction": {
+        "models": {
+          "RandomForest": {
+            "homeScore": 114.1,
+            "awayScore": 103.5,
+            "totalScore": 217.6,
+            "totalLine": 222.0,
+            "totalDirection": "UNDER",
+            "winner": "HOME"
+          },
+          "XGBoost": {
+            "homeScore": 113.8,
+            "awayScore": 102.5,
+            "totalScore": 216.3,
+            "totalLine": 222.0,
+            "totalDirection": "UNDER",
+            "winner": "HOME"
+          },
+          "LightGBM": {
+            "homeScore": 112.8,
+            "awayScore": 100.1,
+            "totalScore": 212.9,
+            "totalLine": 222.0,
+            "totalDirection": "UNDER",
+            "winner": "HOME"
+          },
+          "CatBoost": {
+            "homeScore": 116.8,
+            "awayScore": 103.2,
+            "totalScore": 220.0,
+            "totalLine": 222.0,
+            "totalDirection": "UNDER",
+            "winner": "HOME"
+          }
+        },
+        "ensemble": {
+          "homeScore": 114.4,
+          "awayScore": 102.3,
+          "totalScore": 216.7,
+          "totalLine": 222.0,
+          "totalDirection": "UNDER",
+          "winner": "HOME"
+        }
+      }
+    },
+    {
+      "matchId": "401910304",
+      "sourceMatchId": "401910304",
+      "date": "2027-01-10",
+      "utcDate": "2027-01-10T03:30Z",
+      "league": "NBA",
+      "homeTeam": "LA Clippers",
+      "awayTeam": "Boston Celtics",
+      "predictionType": "upcoming",
+      "trainingSamplesBeforeMatch": 483,
+      "trainingCutoff": "2027-01-10T03:30:00+00:00",
+      "modelCount": 4,
+      "totalLine": 222.0,
+      "totalLineInfo": {
+        "method": "previous_nba_matches_average",
+        "historyCount": 50,
+        "historyAverage": 221.82
+      },
+      "actualHomeScore": null,
+      "actualAwayScore": null,
+      "actualTotal": null,
+      "actualWinner": null,
+      "prediction": {
+        "models": {
+          "RandomForest": {
+            "homeScore": 108.2,
+            "awayScore": 112.9,
+            "totalScore": 221.1,
+            "totalLine": 222.0,
+            "totalDirection": "UNDER",
+            "winner": "AWAY"
+          },
+          "XGBoost": {
+            "homeScore": 108.1,
+            "awayScore": 114.3,
+            "totalScore": 222.4,
+            "totalLine": 222.0,
+            "totalDirection": "OVER",
+            "winner": "AWAY"
+          },
+          "LightGBM": {
+            "homeScore": 108.0,
+            "awayScore": 110.6,
+            "totalScore": 218.6,
+            "totalLine": 222.0,
+            "totalDirection": "UNDER",
+            "winner": "AWAY"
+          },
+          "CatBoost": {
+            "homeScore": 109.6,
+            "awayScore": 111.8,
+            "totalScore": 221.4,
+            "totalLine": 222.0,
+            "totalDirection": "UNDER",
+            "winner": "AWAY"
+          }
+        },
+        "ensemble": {
+          "homeScore": 108.5,
+          "awayScore": 112.4,
+          "totalScore": 220.9,
+          "totalLine": 222.0,
+          "totalDirection": "UNDER",
+          "winner": "AWAY"
+        }
+      }
     }
   ],
   "summary": {
     "historicalMatches": 536,
     "historicalPredictedMatches": 443,
-    "upcomingMatches": 228,
-    "predictedUpcomingMatches": 228,
-    "predictedMatches": 671,
+    "upcomingMatches": 234,
+    "predictedUpcomingMatches": 234,
+    "predictedMatches": 677,
     "modelCount": 4
   }
 }
