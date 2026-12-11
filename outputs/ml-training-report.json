@@ -1,7 +1,7 @@
 {
-  "createdAt": "2026-12-10T01:08:12.795238+03:00",
-  "dataUpdatedAt": "2026-12-09T22:08:07.388797Z",
-  "today": "2026-12-10",
+  "createdAt": "2026-12-11T10:47:13.025600+03:00",
+  "dataUpdatedAt": "2026-12-11T07:47:08.794596Z",
+  "today": "2026-12-11",
   "featureCount": 39,
   "features": [
     "ms1",
@@ -46,26 +46,26 @@
   ],
   "split": {
     "train": {
-      "matches": 13059,
-      "startDate": "2026-08-09",
-      "endDate": "2026-11-02"
+      "matches": 12917,
+      "startDate": "2026-08-11",
+      "endDate": "2026-11-03"
     },
     "validation": {
-      "matches": 1963,
-      "startDate": "2026-11-03",
-      "endDate": "2026-11-20"
+      "matches": 2378,
+      "startDate": "2026-11-04",
+      "endDate": "2026-11-21"
     },
     "test": {
-      "matches": 2918,
-      "startDate": "2026-11-21",
-      "endDate": "2026-12-09"
+      "matches": 2491,
+      "startDate": "2026-11-22",
+      "endDate": "2026-12-10"
     }
   },
   "classification": {
     "MS 1-X-2": {
-      "trainSamples": 13059,
-      "validationSamples": 1963,
-      "testSamples": 2918,
+      "trainSamples": 12917,
+      "validationSamples": 2378,
+      "testSamples": 2491,
       "classes": [
         "1",
         "2",
@@ -74,74 +74,74 @@
       "models": {
         "Random Forest": {
           "validation": {
-            "accuracy": 0.49312277126846665,
-            "macroF1": 0.42964219914084345,
-            "logLoss": 1.019536857796415,
-            "brierScore": 0.6080726564240725,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5,
+            "macroF1": 0.4373805561276119,
+            "logLoss": 1.0264623494579486,
+            "brierScore": 0.6103938315821462,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.47806716929403703,
-            "macroF1": 0.4174370455762635,
-            "logLoss": 1.0383509635789414,
-            "brierScore": 0.6186787613159819,
-            "evaluatedSamples": 2918
+            "accuracy": 0.4821356884785227,
+            "macroF1": 0.42673785530922953,
+            "logLoss": 1.0397243500621745,
+            "brierScore": 0.6187550111797835,
+            "evaluatedSamples": 2491
           }
         },
         "XGBoost": {
           "validation": {
-            "accuracy": 0.5267447784004076,
-            "macroF1": 0.40522193165387166,
-            "logLoss": 0.9756046669420227,
-            "brierScore": 0.580843642264147,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5302775441547519,
+            "macroF1": 0.4060560959907191,
+            "logLoss": 0.9851683540836171,
+            "brierScore": 0.5859038171421682,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5109664153529815,
-            "macroF1": 0.3931827283200417,
-            "logLoss": 1.0077034260767348,
-            "brierScore": 0.5999277526771231,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5158570855078282,
+            "macroF1": 0.39251247967743574,
+            "logLoss": 1.007986619924408,
+            "brierScore": 0.5996863835652594,
+            "evaluatedSamples": 2491
           }
         },
         "LightGBM": {
           "validation": {
-            "accuracy": 0.5201222618441161,
-            "macroF1": 0.40510395114383346,
-            "logLoss": 0.9867025014827332,
-            "brierScore": 0.5873487060318093,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5164003364171573,
+            "macroF1": 0.40734842577156366,
+            "logLoss": 0.9969897220825148,
+            "brierScore": 0.5935782628393118,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5051405071967101,
-            "macroF1": 0.39371473807394697,
-            "logLoss": 1.0237696845724797,
-            "brierScore": 0.6091161423763688,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5054195102368527,
+            "macroF1": 0.3974322830149008,
+            "logLoss": 1.025379039125981,
+            "brierScore": 0.6091586954355079,
+            "evaluatedSamples": 2491
           }
         },
         "CatBoost": {
           "validation": {
-            "accuracy": 0.5466123280692817,
-            "macroF1": 0.409250467124584,
-            "logLoss": 0.9670874357227732,
-            "brierScore": 0.5741503617018849,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5382674516400336,
+            "macroF1": 0.40638190683006287,
+            "logLoss": 0.9764463198049933,
+            "brierScore": 0.5800311421831253,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5161069225496916,
-            "macroF1": 0.3886346700790004,
-            "logLoss": 0.9934898930758377,
-            "brierScore": 0.5919158915784425,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5166599759132878,
+            "macroF1": 0.3877576478527636,
+            "logLoss": 0.9926145305578777,
+            "brierScore": 0.5918213232891005,
+            "evaluatedSamples": 2491
           }
         }
       }
     },
     "KG Var-Yok": {
-      "trainSamples": 13059,
-      "validationSamples": 1963,
-      "testSamples": 2918,
+      "trainSamples": 12917,
+      "validationSamples": 2378,
+      "testSamples": 2491,
       "classes": [
         "Var",
         "Yok"
@@ -149,74 +149,74 @@
       "models": {
         "Random Forest": {
           "validation": {
-            "accuracy": 0.5257259296994397,
-            "macroF1": 0.512443599163695,
-            "logLoss": 0.7171316235150768,
-            "brierScore": 0.5199302119032762,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5302775441547519,
+            "macroF1": 0.5146278109585011,
+            "logLoss": 0.7129193827895228,
+            "brierScore": 0.5161937170715882,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5411240575736807,
-            "macroF1": 0.5170882234326046,
-            "logLoss": 0.7039043999302368,
-            "brierScore": 0.5076930613533052,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5624247290244881,
+            "macroF1": 0.5386924178912974,
+            "logLoss": 0.7008234501064385,
+            "brierScore": 0.5048280633690272,
+            "evaluatedSamples": 2491
           }
         },
         "XGBoost": {
           "validation": {
-            "accuracy": 0.5425369332654101,
-            "macroF1": 0.4871697450124282,
-            "logLoss": 0.6977320042083552,
-            "brierScore": 0.5033751002988948,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5470984020185029,
+            "macroF1": 0.48848050244674357,
+            "logLoss": 0.6911827795373672,
+            "brierScore": 0.49733686766646923,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.570938999314599,
-            "macroF1": 0.5054290850805753,
-            "logLoss": 0.6869439015549083,
-            "brierScore": 0.49243245647928285,
-            "evaluatedSamples": 2918
+            "accuracy": 0.55800883179446,
+            "macroF1": 0.4978812849491866,
+            "logLoss": 0.6889226943752098,
+            "brierScore": 0.49465823773561385,
+            "evaluatedSamples": 2491
           }
         },
         "LightGBM": {
           "validation": {
-            "accuracy": 0.5471217524197657,
-            "macroF1": 0.499761935679349,
-            "logLoss": 0.701266975562088,
-            "brierScore": 0.5062952309330366,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5508830950378469,
+            "macroF1": 0.4970484790874525,
+            "logLoss": 0.6966282479739684,
+            "brierScore": 0.5020320085910005,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5613433858807403,
-            "macroF1": 0.49694994658433345,
-            "logLoss": 0.6926862314792587,
-            "brierScore": 0.49797137313391915,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5616218386190285,
+            "macroF1": 0.5087807119051024,
+            "logLoss": 0.6901510903116801,
+            "brierScore": 0.49591055666918266,
+            "evaluatedSamples": 2491
           }
         },
         "CatBoost": {
           "validation": {
-            "accuracy": 0.5486500254712176,
-            "macroF1": 0.4759825827476162,
-            "logLoss": 0.6889101718902987,
-            "brierScore": 0.49555415380832224,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5559293523969723,
+            "macroF1": 0.4801346466766865,
+            "logLoss": 0.6860992327823958,
+            "brierScore": 0.4927602196112164,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5760795065113091,
-            "macroF1": 0.4853842239751678,
-            "logLoss": 0.6824699515372397,
-            "brierScore": 0.4890181535588784,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5712565234845444,
+            "macroF1": 0.4859010569569472,
+            "logLoss": 0.6818681000308672,
+            "brierScore": 0.4884331677807441,
+            "evaluatedSamples": 2491
           }
         }
       }
     },
     "İY 0.5 Alt-Üst": {
-      "trainSamples": 13005,
-      "validationSamples": 1951,
-      "testSamples": 2914,
+      "trainSamples": 12863,
+      "validationSamples": 2366,
+      "testSamples": 2487,
       "classes": [
         "Alt",
         "Üst"
@@ -224,74 +224,74 @@
       "models": {
         "Random Forest": {
           "validation": {
-            "accuracy": 0.6919528446950282,
-            "macroF1": 0.47153845703152286,
-            "logLoss": 0.6186369567499572,
-            "brierScore": 0.4245302295768291,
-            "evaluatedSamples": 1951
+            "accuracy": 0.6910397295012679,
+            "macroF1": 0.4810735655793654,
+            "logLoss": 0.6195839140351875,
+            "brierScore": 0.4256439546273063,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.6887439945092656,
-            "macroF1": 0.4720030557122101,
-            "logLoss": 0.6239045905840811,
-            "brierScore": 0.4297009947858843,
-            "evaluatedSamples": 2914
+            "accuracy": 0.6895858464012867,
+            "macroF1": 0.460309518294726,
+            "logLoss": 0.6171401767446982,
+            "brierScore": 0.4238143841905823,
+            "evaluatedSamples": 2487
           }
         },
         "XGBoost": {
           "validation": {
-            "accuracy": 0.7145053818554588,
-            "macroF1": 0.425310096274614,
-            "logLoss": 0.5951073150917546,
-            "brierScore": 0.4039135919639167,
-            "evaluatedSamples": 1951
+            "accuracy": 0.7125950972104819,
+            "macroF1": 0.4272524292858526,
+            "logLoss": 0.6016797663038854,
+            "brierScore": 0.40991268430637307,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.6949210706932052,
-            "macroF1": 0.4195956532171933,
-            "logLoss": 0.6180762249813729,
-            "brierScore": 0.4239053536839099,
-            "evaluatedSamples": 2914
+            "accuracy": 0.6992360273421794,
+            "macroF1": 0.4253228218023651,
+            "logLoss": 0.6142694037461076,
+            "brierScore": 0.42069674205645136,
+            "evaluatedSamples": 2487
           }
         },
         "LightGBM": {
           "validation": {
-            "accuracy": 0.717068170169144,
-            "macroF1": 0.42963367821643744,
-            "logLoss": 0.5976966624720845,
-            "brierScore": 0.40485636773899064,
-            "evaluatedSamples": 1951
+            "accuracy": 0.7121724429416737,
+            "macroF1": 0.43246701784233027,
+            "logLoss": 0.6035689202593719,
+            "brierScore": 0.40994234674918867,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.696636925188744,
-            "macroF1": 0.42544038085449587,
-            "logLoss": 0.6202175734631278,
-            "brierScore": 0.4245388712849344,
-            "evaluatedSamples": 2914
+            "accuracy": 0.7024527543224769,
+            "macroF1": 0.4326720806524404,
+            "logLoss": 0.6136651614881321,
+            "brierScore": 0.41886890340125654,
+            "evaluatedSamples": 2487
           }
         },
         "CatBoost": {
           "validation": {
-            "accuracy": 0.7211686314710405,
-            "macroF1": 0.41899940440738537,
-            "logLoss": 0.5849660865788533,
-            "brierScore": 0.39656661359113454,
-            "evaluatedSamples": 1951
+            "accuracy": 0.7130177514792899,
+            "macroF1": 0.4162348877374784,
+            "logLoss": 0.5953146734897186,
+            "brierScore": 0.4053879089304944,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.6956074124914208,
-            "macroF1": 0.4113293542295875,
-            "logLoss": 0.6111257810727876,
-            "brierScore": 0.41984918798976173,
-            "evaluatedSamples": 2914
+            "accuracy": 0.7004422999597909,
+            "macroF1": 0.4157872382958959,
+            "logLoss": 0.6047200583465563,
+            "brierScore": 0.414344033338476,
+            "evaluatedSamples": 2487
           }
         }
       }
     },
     "İY 1.5 Alt-Üst": {
-      "trainSamples": 13005,
-      "validationSamples": 1951,
-      "testSamples": 2914,
+      "trainSamples": 12863,
+      "validationSamples": 2366,
+      "testSamples": 2487,
       "classes": [
         "Alt",
         "Üst"
@@ -299,74 +299,74 @@
       "models": {
         "Random Forest": {
           "validation": {
-            "accuracy": 0.557662737057919,
-            "macroF1": 0.505436862689807,
-            "logLoss": 0.7009894848202506,
-            "brierScore": 0.5041391406452926,
-            "evaluatedSamples": 1951
+            "accuracy": 0.562552831783601,
+            "macroF1": 0.5068779650784516,
+            "logLoss": 0.6967943317863261,
+            "brierScore": 0.5008687956903318,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.6019217570350034,
-            "macroF1": 0.5235254582852193,
-            "logLoss": 0.6747103639131776,
-            "brierScore": 0.48084712249616396,
-            "evaluatedSamples": 2914
+            "accuracy": 0.5858464012866907,
+            "macroF1": 0.5072993121912939,
+            "logLoss": 0.6732895941784,
+            "brierScore": 0.4798460803951896,
+            "evaluatedSamples": 2487
           }
         },
         "XGBoost": {
           "validation": {
-            "accuracy": 0.6073808303434136,
-            "macroF1": 0.46480028305886933,
-            "logLoss": 0.6730787845702386,
-            "brierScore": 0.47853048453907876,
-            "evaluatedSamples": 1951
+            "accuracy": 0.621301775147929,
+            "macroF1": 0.47467250293399305,
+            "logLoss": 0.6679662406953906,
+            "brierScore": 0.4740478252321936,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.6355525051475635,
-            "macroF1": 0.47881838905775076,
-            "logLoss": 0.6540937348487046,
-            "brierScore": 0.46117342517526577,
-            "evaluatedSamples": 2914
+            "accuracy": 0.6228387615601125,
+            "macroF1": 0.475854026800399,
+            "logLoss": 0.6591177087546877,
+            "brierScore": 0.46565621408792357,
+            "evaluatedSamples": 2487
           }
         },
         "LightGBM": {
           "validation": {
-            "accuracy": 0.6053305996924654,
-            "macroF1": 0.46583904377483654,
-            "logLoss": 0.675944466569866,
-            "brierScore": 0.48116998711844217,
-            "evaluatedSamples": 1951
+            "accuracy": 0.6234150464919695,
+            "macroF1": 0.48175605064866966,
+            "logLoss": 0.6696346056485488,
+            "brierScore": 0.4752344386546683,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.6259437199725463,
-            "macroF1": 0.48408962591763127,
-            "logLoss": 0.6562807067796472,
-            "brierScore": 0.46332549454443095,
-            "evaluatedSamples": 2914
+            "accuracy": 0.6252513067953357,
+            "macroF1": 0.4904996957792448,
+            "logLoss": 0.6609521381054694,
+            "brierScore": 0.46704352531658505,
+            "evaluatedSamples": 2487
           }
         },
         "CatBoost": {
           "validation": {
-            "accuracy": 0.6258329062019478,
-            "macroF1": 0.4555945445927557,
-            "logLoss": 0.6607910046650546,
-            "brierScore": 0.4679316381985763,
-            "evaluatedSamples": 1951
+            "accuracy": 0.6352493660185968,
+            "macroF1": 0.45566057730117365,
+            "logLoss": 0.6575492764426749,
+            "brierScore": 0.4647574740167947,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.648936170212766,
-            "macroF1": 0.4575062761201703,
-            "logLoss": 0.6459701245841379,
-            "brierScore": 0.45388046666624093,
-            "evaluatedSamples": 2914
+            "accuracy": 0.6405307599517491,
+            "macroF1": 0.4542464825378747,
+            "logLoss": 0.646549894553469,
+            "brierScore": 0.4543792801370251,
+            "evaluatedSamples": 2487
           }
         }
       }
     },
     "MS 1.5 Alt-Üst": {
-      "trainSamples": 13059,
-      "validationSamples": 1963,
-      "testSamples": 2918,
+      "trainSamples": 12917,
+      "validationSamples": 2378,
+      "testSamples": 2491,
       "classes": [
         "Alt",
         "Üst"
@@ -374,74 +374,74 @@
       "models": {
         "Random Forest": {
           "validation": {
-            "accuracy": 0.7534386143657666,
-            "macroF1": 0.48038108989083594,
-            "logLoss": 0.561435420115711,
-            "brierScore": 0.3724870253282777,
-            "evaluatedSamples": 1963
+            "accuracy": 0.7560975609756098,
+            "macroF1": 0.4764182458697765,
+            "logLoss": 0.5582713451599427,
+            "brierScore": 0.3689461493539985,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.7621658670322139,
-            "macroF1": 0.4654560389901089,
-            "logLoss": 0.5528810528435675,
-            "brierScore": 0.36568006472731657,
-            "evaluatedSamples": 2918
+            "accuracy": 0.7647531112003212,
+            "macroF1": 0.4733029956643978,
+            "logLoss": 0.5460231270863624,
+            "brierScore": 0.36073897363326224,
+            "evaluatedSamples": 2491
           }
         },
         "XGBoost": {
           "validation": {
-            "accuracy": 0.7707590422822211,
-            "macroF1": 0.4438547317205845,
-            "logLoss": 0.5428000788306325,
-            "brierScore": 0.3543293671745756,
-            "evaluatedSamples": 1963
+            "accuracy": 0.7758620689655172,
+            "macroF1": 0.4441671435744623,
+            "logLoss": 0.5399958315070604,
+            "brierScore": 0.35045428177167853,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.7697052775873886,
-            "macroF1": 0.44071555697531145,
-            "logLoss": 0.5416190631133514,
-            "brierScore": 0.3536055355729247,
-            "evaluatedSamples": 2918
+            "accuracy": 0.7715776796467282,
+            "macroF1": 0.4389632977445389,
+            "logLoss": 0.5378156740543002,
+            "brierScore": 0.3508023392754637,
+            "evaluatedSamples": 2491
           }
         },
         "LightGBM": {
           "validation": {
-            "accuracy": 0.7712684666327051,
-            "macroF1": 0.45029060684097044,
-            "logLoss": 0.544051413020542,
-            "brierScore": 0.3544845885596858,
-            "evaluatedSamples": 1963
+            "accuracy": 0.7750210260723297,
+            "macroF1": 0.4509043119093811,
+            "logLoss": 0.543205016812697,
+            "brierScore": 0.3524612615709412,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.7690198766278272,
-            "macroF1": 0.4433094624812477,
-            "logLoss": 0.5456152594994693,
-            "brierScore": 0.356132721508058,
-            "evaluatedSamples": 2918
+            "accuracy": 0.7687675632276194,
+            "macroF1": 0.4413650040180157,
+            "logLoss": 0.5417983927394003,
+            "brierScore": 0.3534735743106603,
+            "evaluatedSamples": 2491
           }
         },
         "CatBoost": {
           "validation": {
-            "accuracy": 0.7738155883851248,
-            "macroF1": 0.43624353819643885,
-            "logLoss": 0.5311738300672644,
-            "brierScore": 0.34730726275904955,
-            "evaluatedSamples": 1963
+            "accuracy": 0.7767031118587048,
+            "macroF1": 0.43715976331360945,
+            "logLoss": 0.5273222158986431,
+            "brierScore": 0.3436442668455551,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.7697052775873886,
-            "macroF1": 0.4349341595662277,
-            "logLoss": 0.530451970270917,
-            "brierScore": 0.34766508626354636,
-            "evaluatedSamples": 2918
+            "accuracy": 0.7711762344439984,
+            "macroF1": 0.435403445149592,
+            "logLoss": 0.5268110407586428,
+            "brierScore": 0.34470230490986503,
+            "evaluatedSamples": 2491
           }
         }
       }
     },
     "MS 2.5 Alt-Üst": {
-      "trainSamples": 13059,
-      "validationSamples": 1963,
-      "testSamples": 2918,
+      "trainSamples": 12917,
+      "validationSamples": 2378,
+      "testSamples": 2491,
       "classes": [
         "Alt",
         "Üst"
@@ -449,74 +449,74 @@
       "models": {
         "Random Forest": {
           "validation": {
-            "accuracy": 0.5466123280692817,
-            "macroF1": 0.5276810528478584,
-            "logLoss": 0.7052378526246488,
-            "brierScore": 0.5084576900490296,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5441547518923465,
+            "macroF1": 0.5254593987592275,
+            "logLoss": 0.7025584967372881,
+            "brierScore": 0.506394662801034,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5603152844413982,
-            "macroF1": 0.5408372552576353,
-            "logLoss": 0.6887146117975701,
-            "brierScore": 0.49432222362633826,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5648334002408671,
+            "macroF1": 0.546488458334453,
+            "logLoss": 0.6844880711180585,
+            "brierScore": 0.49017511761888505,
+            "evaluatedSamples": 2491
           }
         },
         "XGBoost": {
           "validation": {
-            "accuracy": 0.5618950585838003,
-            "macroF1": 0.5195134168972073,
-            "logLoss": 0.6832968760076975,
-            "brierScore": 0.48952020542869845,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5693860386879731,
+            "macroF1": 0.5287881602576011,
+            "logLoss": 0.6820511386899634,
+            "brierScore": 0.4884376881962019,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5808773132282385,
-            "macroF1": 0.541915992032884,
-            "logLoss": 0.6766741135044531,
-            "brierScore": 0.48367543539458613,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5841027699718988,
+            "macroF1": 0.5481117419546437,
+            "logLoss": 0.6766392218269337,
+            "brierScore": 0.483201506454024,
+            "evaluatedSamples": 2491
           }
         },
         "LightGBM": {
           "validation": {
-            "accuracy": 0.5613856342333163,
-            "macroF1": 0.519748187486947,
-            "logLoss": 0.6849763929032721,
-            "brierScore": 0.49079427105044154,
-            "evaluatedSamples": 1963
+            "accuracy": 0.567703952901598,
+            "macroF1": 0.5332597113774943,
+            "logLoss": 0.6840911246884068,
+            "brierScore": 0.49012055484577705,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5736806031528444,
-            "macroF1": 0.535757257038089,
-            "logLoss": 0.6801126197354567,
-            "brierScore": 0.4864039758610798,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5792854275391409,
+            "macroF1": 0.549051175182966,
+            "logLoss": 0.6767185757001648,
+            "brierScore": 0.4827598066290207,
+            "evaluatedSamples": 2491
           }
         },
         "CatBoost": {
           "validation": {
-            "accuracy": 0.5731023942944473,
-            "macroF1": 0.5292711430998052,
-            "logLoss": 0.6794109004428212,
-            "brierScore": 0.48598943217586316,
-            "evaluatedSamples": 1963
+            "accuracy": 0.5798990748528174,
+            "macroF1": 0.5365865220024755,
+            "logLoss": 0.6762159957420811,
+            "brierScore": 0.4830893600507418,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.5839616175462645,
-            "macroF1": 0.5391407202954119,
-            "logLoss": 0.6726004511860512,
-            "brierScore": 0.4796429926572713,
-            "evaluatedSamples": 2918
+            "accuracy": 0.5869128863910076,
+            "macroF1": 0.5476364310201056,
+            "logLoss": 0.6705766713699882,
+            "brierScore": 0.4777861985691808,
+            "evaluatedSamples": 2491
           }
         }
       }
     },
     "MS 3.5 Alt-Üst": {
-      "trainSamples": 13059,
-      "validationSamples": 1963,
-      "testSamples": 2918,
+      "trainSamples": 12917,
+      "validationSamples": 2378,
+      "testSamples": 2491,
       "classes": [
         "Alt",
         "Üst"
@@ -524,74 +524,74 @@
       "models": {
         "Random Forest": {
           "validation": {
-            "accuracy": 0.6143657666836475,
-            "macroF1": 0.5318818432374315,
-            "logLoss": 0.6649719876416551,
-            "brierScore": 0.4696059564059372,
-            "evaluatedSamples": 1963
+            "accuracy": 0.6093355761143818,
+            "macroF1": 0.5218879819590334,
+            "logLoss": 0.6662953474641926,
+            "brierScore": 0.47132149603256357,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.6415352981494175,
-            "macroF1": 0.5401764192602877,
-            "logLoss": 0.6468697423847919,
-            "brierScore": 0.453908935394876,
-            "evaluatedSamples": 2918
+            "accuracy": 0.6559614612605379,
+            "macroF1": 0.5542293861679551,
+            "logLoss": 0.6371140579561877,
+            "brierScore": 0.4451852471015015,
+            "evaluatedSamples": 2491
           }
         },
         "XGBoost": {
           "validation": {
-            "accuracy": 0.6765155374426898,
-            "macroF1": 0.5001609984389367,
-            "logLoss": 0.6247588849266618,
-            "brierScore": 0.4334438599100993,
-            "evaluatedSamples": 1963
+            "accuracy": 0.6677880571909167,
+            "macroF1": 0.49461694492120456,
+            "logLoss": 0.6298092822306149,
+            "brierScore": 0.4383237331158471,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.6675805346127485,
-            "macroF1": 0.48932151782898403,
-            "logLoss": 0.6283930157283903,
-            "brierScore": 0.43649798690556535,
-            "evaluatedSamples": 2918
+            "accuracy": 0.6688077077478924,
+            "macroF1": 0.4969395211185894,
+            "logLoss": 0.6245426440626817,
+            "brierScore": 0.4329536824692244,
+            "evaluatedSamples": 2491
           }
         },
         "LightGBM": {
           "validation": {
-            "accuracy": 0.6714212939378502,
-            "macroF1": 0.4969732220435727,
-            "logLoss": 0.6253027153561606,
-            "brierScore": 0.4341826247222522,
-            "evaluatedSamples": 1963
+            "accuracy": 0.6606391925988225,
+            "macroF1": 0.49460419292015123,
+            "logLoss": 0.634136804747178,
+            "brierScore": 0.44169767705271007,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.6662097326936258,
-            "macroF1": 0.500707970944732,
-            "logLoss": 0.6289517839817886,
-            "brierScore": 0.4364802465198732,
-            "evaluatedSamples": 2918
+            "accuracy": 0.6732236049779206,
+            "macroF1": 0.5081841801945848,
+            "logLoss": 0.6260601065902799,
+            "brierScore": 0.4330058319248742,
+            "evaluatedSamples": 2491
           }
         },
         "CatBoost": {
           "validation": {
-            "accuracy": 0.6683647478349465,
-            "macroF1": 0.47153606143501375,
-            "logLoss": 0.6209699835267646,
-            "brierScore": 0.43064536979415374,
-            "evaluatedSamples": 1963
+            "accuracy": 0.6648444070647603,
+            "macroF1": 0.47035982252418185,
+            "logLoss": 0.6233593418232191,
+            "brierScore": 0.43294762519244967,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.6720356408498972,
-            "macroF1": 0.47871409250895325,
-            "logLoss": 0.6217901538807388,
-            "brierScore": 0.43130896517508793,
-            "evaluatedSamples": 2918
+            "accuracy": 0.6780409474106784,
+            "macroF1": 0.4890394940376321,
+            "logLoss": 0.6172534437229884,
+            "brierScore": 0.42715770820338345,
+            "evaluatedSamples": 2491
           }
         }
       }
     },
     "İY 1-X-2": {
-      "trainSamples": 13005,
-      "validationSamples": 1951,
-      "testSamples": 2914,
+      "trainSamples": 12863,
+      "validationSamples": 2366,
+      "testSamples": 2487,
       "classes": [
         "1",
         "2",
@@ -600,74 +600,74 @@
       "models": {
         "Random Forest": {
           "validation": {
-            "accuracy": 0.40850845720143514,
-            "macroF1": 0.40493556711071793,
-            "logLoss": 1.0851900298792287,
-            "brierScore": 0.6586818735151394,
-            "evaluatedSamples": 1951
+            "accuracy": 0.4230769230769231,
+            "macroF1": 0.4177871149732708,
+            "logLoss": 1.0779483345146403,
+            "brierScore": 0.6524150934152364,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.4217570350034317,
-            "macroF1": 0.41293314598050374,
-            "logLoss": 1.0828532904330608,
-            "brierScore": 0.6485277746602754,
-            "evaluatedSamples": 2914
+            "accuracy": 0.4266184157619622,
+            "macroF1": 0.41546399464994704,
+            "logLoss": 1.0704721569653024,
+            "brierScore": 0.6482831340381622,
+            "evaluatedSamples": 2487
           }
         },
         "XGBoost": {
           "validation": {
-            "accuracy": 0.44387493593029215,
-            "macroF1": 0.4286497354055614,
-            "logLoss": 1.0435004434139297,
-            "brierScore": 0.6321075848896921,
-            "evaluatedSamples": 1951
+            "accuracy": 0.45984784446322907,
+            "macroF1": 0.4377158349572143,
+            "logLoss": 1.039893223511257,
+            "brierScore": 0.6286237553522556,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.4416609471516815,
-            "macroF1": 0.41706495902771845,
-            "logLoss": 1.0441219426293695,
-            "brierScore": 0.6326794835375705,
-            "evaluatedSamples": 2914
+            "accuracy": 0.4346602332127061,
+            "macroF1": 0.4045965733541513,
+            "logLoss": 1.0480419842672046,
+            "brierScore": 0.6358368858674543,
+            "evaluatedSamples": 2487
           }
         },
         "LightGBM": {
           "validation": {
-            "accuracy": 0.4341363403382881,
-            "macroF1": 0.4199596837177184,
-            "logLoss": 1.053800133963642,
-            "brierScore": 0.6384957346257577,
-            "evaluatedSamples": 1951
+            "accuracy": 0.44801352493660185,
+            "macroF1": 0.4307783242685852,
+            "logLoss": 1.0529000223739606,
+            "brierScore": 0.6355900860765162,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.43754289636238847,
-            "macroF1": 0.4143516375507608,
-            "logLoss": 1.054088784825606,
-            "brierScore": 0.638352548916168,
-            "evaluatedSamples": 2914
+            "accuracy": 0.4201849618013671,
+            "macroF1": 0.39789932256570487,
+            "logLoss": 1.061336023886795,
+            "brierScore": 0.643160830170934,
+            "evaluatedSamples": 2487
           }
         },
         "CatBoost": {
           "validation": {
-            "accuracy": 0.45156330087134805,
-            "macroF1": 0.4257681279593371,
-            "logLoss": 1.0346982329129812,
-            "brierScore": 0.6268457447715035,
-            "evaluatedSamples": 1951
+            "accuracy": 0.4526627218934911,
+            "macroF1": 0.4255007566967144,
+            "logLoss": 1.0356919106771953,
+            "brierScore": 0.6270836184380413,
+            "evaluatedSamples": 2366
           },
           "test": {
-            "accuracy": 0.45710363761153056,
-            "macroF1": 0.4200355955427517,
-            "logLoss": 1.0372724562653415,
-            "brierScore": 0.6279610919213294,
-            "evaluatedSamples": 2914
+            "accuracy": 0.4567752312022517,
+            "macroF1": 0.41870753209672645,
+            "logLoss": 1.0388182988563033,
+            "brierScore": 0.6289531575214454,
+            "evaluatedSamples": 2487
           }
         }
       }
     },
     "Gol aralığı": {
-      "trainSamples": 13059,
-      "validationSamples": 1963,
-      "testSamples": 2918,
+      "trainSamples": 12917,
+      "validationSamples": 2378,
+      "testSamples": 2491,
       "classes": [
         "0-1",
         "2-3",
@@ -677,66 +677,66 @@
       "models": {
         "Random Forest": {
           "validation": {
-            "accuracy": 0.3611818644931228,
-            "macroF1": 0.27882311847020635,
-            "logLoss": 1.3110151162499946,
-            "brierScore": 0.7199798359559825,
-            "evaluatedSamples": 1963
+            "accuracy": 0.3608074011774601,
+            "macroF1": 0.2813673748849786,
+            "logLoss": 1.3108925079034854,
+            "brierScore": 0.7209760423560524,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.37697052775873885,
-            "macroF1": 0.2745653401853308,
-            "logLoss": 1.2886323055252915,
-            "brierScore": 0.7073868094681697,
-            "evaluatedSamples": 2918
+            "accuracy": 0.3857888398233641,
+            "macroF1": 0.2726457276574783,
+            "logLoss": 1.2837645628477845,
+            "brierScore": 0.7054497729184667,
+            "evaluatedSamples": 2491
           }
         },
         "XGBoost": {
           "validation": {
-            "accuracy": 0.4325012735608762,
-            "macroF1": 0.19598213472277795,
-            "logLoss": 1.2380235585656565,
-            "brierScore": 0.6845947994644808,
-            "evaluatedSamples": 1963
+            "accuracy": 0.43986543313709,
+            "macroF1": 0.19533439534877575,
+            "logLoss": 1.2401711527239025,
+            "brierScore": 0.6844797796950791,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.43625771076079506,
-            "macroF1": 0.19670962515178936,
-            "logLoss": 1.2478830764069302,
-            "brierScore": 0.6883312969930205,
-            "evaluatedSamples": 2918
+            "accuracy": 0.43918105178643113,
+            "macroF1": 0.19507399769833053,
+            "logLoss": 1.238696861776081,
+            "brierScore": 0.6838254758348625,
+            "evaluatedSamples": 2491
           }
         },
         "LightGBM": {
           "validation": {
-            "accuracy": 0.4299541518084564,
-            "macroF1": 0.2240854367562498,
-            "logLoss": 1.2519789556128806,
-            "brierScore": 0.6903653474352358,
-            "evaluatedSamples": 1963
+            "accuracy": 0.43187552565180826,
+            "macroF1": 0.22604229513815327,
+            "logLoss": 1.2565156285875274,
+            "brierScore": 0.691848238886333,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.43043180260452363,
-            "macroF1": 0.2166975044012058,
-            "logLoss": 1.268282714935143,
-            "brierScore": 0.6985709628017217,
-            "evaluatedSamples": 2918
+            "accuracy": 0.43516659975913285,
+            "macroF1": 0.2251207934845062,
+            "logLoss": 1.2639493787732647,
+            "brierScore": 0.6959450796756892,
+            "evaluatedSamples": 2491
           }
         },
         "CatBoost": {
           "validation": {
-            "accuracy": 0.4370860927152318,
-            "macroF1": 0.1724776323847078,
-            "logLoss": 1.2240932905797983,
-            "brierScore": 0.6767899140645964,
-            "evaluatedSamples": 1963
+            "accuracy": 0.4381833473507149,
+            "macroF1": 0.1742148684414957,
+            "logLoss": 1.225607648486034,
+            "brierScore": 0.6776958531962751,
+            "evaluatedSamples": 2378
           },
           "test": {
-            "accuracy": 0.4407128169979438,
-            "macroF1": 0.18027583453043375,
-            "logLoss": 1.2302402804979733,
-            "brierScore": 0.6790568330222455,
-            "evaluatedSamples": 2918
+            "accuracy": 0.4456041750301084,
+            "macroF1": 0.1858848229948869,
+            "logLoss": 1.2255956064533868,
+            "brierScore": 0.6763695165360488,
+            "evaluatedSamples": 2491
           }
         }
       }
@@ -744,189 +744,189 @@
   },
   "regression": {
     "MS ev sahibi gol": {
-      "trainSamples": 13059,
-      "validationSamples": 1963,
-      "testSamples": 2918,
+      "trainSamples": 12917,
+      "validationSamples": 2378,
+      "testSamples": 2491,
       "models": {
         "Random Forest": {
           "validation": {
-            "mae": 1.0552890204187113,
-            "rmse": 1.34549817152498
+            "mae": 1.05318360538889,
+            "rmse": 1.339930339037876
           },
           "test": {
-            "mae": 1.04536560601331,
-            "rmse": 1.307440912930744
+            "mae": 1.0286626248309976,
+            "rmse": 1.283673189826628
           }
         },
         "XGBoost": {
           "validation": {
-            "mae": 1.0078985691070557,
-            "rmse": 1.2948204679756323
+            "mae": 1.0161868333816528,
+            "rmse": 1.2960986375860273
           },
           "test": {
-            "mae": 1.0103676319122314,
-            "rmse": 1.2769200266752148
+            "mae": 0.99812251329422,
+            "rmse": 1.2541197122716934
           }
         },
         "LightGBM": {
           "validation": {
-            "mae": 1.0082009313231706,
-            "rmse": 1.2963179996242062
+            "mae": 1.010382077765252,
+            "rmse": 1.2950454151326238
           },
           "test": {
-            "mae": 1.010389808174659,
-            "rmse": 1.2776544538862142
+            "mae": 0.9884684894205348,
+            "rmse": 1.2504021378629062
           }
         },
         "CatBoost": {
           "validation": {
-            "mae": 0.9975327689725548,
-            "rmse": 1.278661786222197
+            "mae": 1.0030506019779482,
+            "rmse": 1.2806869160750498
           },
           "test": {
-            "mae": 1.0019236191783032,
-            "rmse": 1.2667206898341685
+            "mae": 0.9887839389038511,
+            "rmse": 1.247108730369889
           }
         }
       }
     },
     "MS deplasman gol": {
-      "trainSamples": 13059,
-      "validationSamples": 1963,
-      "testSamples": 2918,
+      "trainSamples": 12917,
+      "validationSamples": 2378,
+      "testSamples": 2491,
       "models": {
         "Random Forest": {
           "validation": {
-            "mae": 0.9524338154534283,
-            "rmse": 1.2052728320656698
+            "mae": 0.9466274024908733,
+            "rmse": 1.2012914593754653
           },
           "test": {
-            "mae": 0.937873878981087,
-            "rmse": 1.1862158966313128
+            "mae": 0.9403991270003916,
+            "rmse": 1.1853474646542181
           }
         },
         "XGBoost": {
           "validation": {
-            "mae": 0.9141444563865662,
-            "rmse": 1.1722268657130333
+            "mae": 0.9081206917762756,
+            "rmse": 1.169139823569174
           },
           "test": {
-            "mae": 0.8964411020278931,
-            "rmse": 1.1626567673345582
+            "mae": 0.8974790573120117,
+            "rmse": 1.1597186460966504
           }
         },
         "LightGBM": {
           "validation": {
-            "mae": 0.9146849752290563,
-            "rmse": 1.1720632723785085
+            "mae": 0.9072183503516347,
+            "rmse": 1.166433939619999
           },
           "test": {
-            "mae": 0.8901984652974203,
-            "rmse": 1.1529454864310011
+            "mae": 0.8937487114687932,
+            "rmse": 1.1563344555569115
           }
         },
         "CatBoost": {
           "validation": {
-            "mae": 0.9053408124975914,
-            "rmse": 1.159531997568887
+            "mae": 0.8947794579144329,
+            "rmse": 1.151281244408644
           },
           "test": {
-            "mae": 0.8810606694504697,
-            "rmse": 1.1410618795862675
+            "mae": 0.8829813951849658,
+            "rmse": 1.142685927859021
           }
         }
       }
     },
     "İY ev sahibi gol": {
-      "trainSamples": 13005,
-      "validationSamples": 1951,
-      "testSamples": 2914,
+      "trainSamples": 12863,
+      "validationSamples": 2366,
+      "testSamples": 2487,
       "models": {
         "Random Forest": {
           "validation": {
-            "mae": 0.7269888339634624,
-            "rmse": 0.8886140023828979
+            "mae": 0.7184837437160275,
+            "rmse": 0.8758487495495639
           },
           "test": {
-            "mae": 0.7173197818380557,
-            "rmse": 0.8793073701113339
+            "mae": 0.7165921930891439,
+            "rmse": 0.8780657414052491
           }
         },
         "XGBoost": {
           "validation": {
-            "mae": 0.6978216171264648,
-            "rmse": 0.8625153816620711
+            "mae": 0.6886499524116516,
+            "rmse": 0.8471267382347958
           },
           "test": {
-            "mae": 0.693077027797699,
-            "rmse": 0.8510891009729548
+            "mae": 0.6922239661216736,
+            "rmse": 0.8529493954641663
           }
         },
         "LightGBM": {
           "validation": {
-            "mae": 0.6944151067649297,
-            "rmse": 0.8564181146535257
+            "mae": 0.6879354578803265,
+            "rmse": 0.8445969191408571
           },
           "test": {
-            "mae": 0.6848856823305615,
-            "rmse": 0.8414461337516612
+            "mae": 0.6820774570263594,
+            "rmse": 0.8410715515616013
           }
         },
         "CatBoost": {
           "validation": {
-            "mae": 0.6875275465832792,
-            "rmse": 0.8470739524478629
+            "mae": 0.6800673972349618,
+            "rmse": 0.8351776576333068
           },
           "test": {
-            "mae": 0.6786422662122604,
-            "rmse": 0.834112474470155
+            "mae": 0.6775340195192455,
+            "rmse": 0.836042637239327
           }
         }
       }
     },
     "İY deplasman gol": {
-      "trainSamples": 13005,
-      "validationSamples": 1951,
-      "testSamples": 2914,
+      "trainSamples": 12863,
+      "validationSamples": 2366,
+      "testSamples": 2487,
       "models": {
         "Random Forest": {
           "validation": {
-            "mae": 0.6581322790642797,
-            "rmse": 0.8056448327928144
+            "mae": 0.6534950528883678,
+            "rmse": 0.7935573325397522
           },
           "test": {
-            "mae": 0.6436805467520692,
-            "rmse": 0.7748566606918948
+            "mae": 0.6456686969612515,
+            "rmse": 0.7781047853794246
           }
         },
         "XGBoost": {
           "validation": {
-            "mae": 0.6310961842536926,
-            "rmse": 0.7768948279479803
+            "mae": 0.6244149208068848,
+            "rmse": 0.7628402669901408
           },
           "test": {
-            "mae": 0.6109662055969238,
-            "rmse": 0.7416932719169924
+            "mae": 0.6140250563621521,
+            "rmse": 0.7476045580685712
           }
         },
         "LightGBM": {
           "validation": {
-            "mae": 0.6332746281453581,
-            "rmse": 0.7820175635102862
+            "mae": 0.6228748834159353,
+            "rmse": 0.7618718713436028
           },
           "test": {
-            "mae": 0.6058401347374655,
-            "rmse": 0.7348015265337908
+            "mae": 0.6060583053401157,
+            "rmse": 0.7414040473878785
           }
         },
         "CatBoost": {
           "validation": {
-            "mae": 0.6270950933089653,
-            "rmse": 0.7718569293991393
+            "mae": 0.6149813521948572,
+            "rmse": 0.7504540470192598
           },
           "test": {
-            "mae": 0.6021884138946784,
-            "rmse": 0.7258780235170269
+            "mae": 0.6047506388109392,
+            "rmse": 0.7318482109657138
           }
         }
       }
