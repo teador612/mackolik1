@@ -365,6 +365,8 @@ function isBasketballMatchFinished(match){
 
   const finishedStatuses=[
     "final",
+    "status_final",
+    "status final",
     "finished",
     "completed",
     "ended",
@@ -425,6 +427,19 @@ function isStarted(p){
 function getStatus(p){
   if(!isFinished(p))return "pending";
 
+  const actual=readActualScore(p,true);
+  const line=number(p.line)??number(p.barem);
+  const pick=String(p.prediction??"").trim().toLocaleLowerCase("tr-TR");
+
+  if(actual&&line!==null){
+    const total=actual.home+actual.away;
+
+    if(total===line)return "push";
+
+    if(/\b(üst|over)\b/.test(pick))return total>line?"success":"failed";
+    if(/\b(alt|under)\b/.test(pick))return total<line?"success":"failed";
+  }
+
   if(p.result==="successful"||p.success===true)return "success";
   if(p.result==="failed"||p.success===false)return "failed";
   if(p.result==="push"||p.result==="Push")return "push";
@@ -468,6 +483,29 @@ function get1X2(p){
 
 function get1X2Status(p){
   if(!isFinished(p))return "pending";
+
+  const actual=readActualScore(p,true);
+  const pick=String(p.prediction1X2??"").trim().toLocaleLowerCase("tr-TR");
+
+  if(actual&&pick){
+    const outcome=actual.home===actual.away
+      ?"x"
+      :actual.home>actual.away?"1":"2";
+    const normalized=pick
+      .replaceAll(" ","")
+      .replaceAll("-","")
+      .replaceAll("_","");
+    const predicted= /^(x|draw|tie|beraberlik)$/.test(normalized)
+      ?"x"
+      : /^(1|1x2|ms1|home|ev|evsahibi|homeside)$/.test(normalized)
+        ?"1"
+        : /^(2|ms2|away|deplasman|awayside)$/.test(normalized)
+          ?"2"
+          : null;
+
+    if(predicted)return predicted===outcome?"success":"failed";
+  }
+
   if(p.success1X2===true||p.result1X2==="successful")return "success";
   if(p.success1X2===false||p.result1X2==="failed")return "failed";
   return "pending";
@@ -1260,16 +1298,50 @@ async function fetchJSON(path){
 }
 
 async function loadClassic(){
-  const data=await fetchJSON("predictions.json");
+  const [data,basketballData]=await Promise.all([
+    fetchJSON("predictions.json"),
+    fetchJSON("data/basketball.json").catch(error=>{
+      console.warn("Klasik motor için canlı skor verisi alınamadı:",error);
+      return null;
+    })
+  ]);
 
   const raw=Array.isArray(data)
     ?data
     :(Array.isArray(data.predictions)?data.predictions:[]);
 
+  const sourceMatches=Array.isArray(basketballData?.matches)
+    ?basketballData.matches
+    :[];
+  const sourceById=new Map();
+
+  for(const match of sourceMatches){
+    for(const id of [match.sourceId,match.id].map(normalizeMatchId).filter(Boolean)){
+      sourceById.set(id,match);
+    }
+  }
+
   predictions=raw.filter(p=>{
     const league=String(p.league??"").trim().toLowerCase();
 
     return league!=="euroleague"&&league!=="eurocup";
+  }).map(p=>{
+    if(String(p.league??"NBA").toUpperCase()!=="NBA")return p;
+
+    const ids=[p.matchId,p.matchKey,p.sourceId,p.sourceMatchId,p.id]
+      .map(normalizeMatchId).filter(Boolean);
+    const source=ids.map(id=>sourceById.get(id)).find(Boolean);
+
+    if(!source||!isBasketballMatchFinished(source))return p;
+
+    return {
+      ...p,
+      actualHomeScore:source.homeScore,
+      actualAwayScore:source.awayScore,
+      played:true,
+      isFinished:true,
+      status:source.status??"final"
+    };
   });
 }
 
