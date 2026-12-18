@@ -378,8 +378,8 @@ window.SPORT_TOTO_DATA = {
       {"number":15,"home":"Napoli","away":"AC Milan","result":"X"},
     ],
     "23": [
-      {"number":1,"home":"Amed Sportif Faaliyetler","away":"Göztepe","result":null},
-      {"number":2,"home":"Kasımpaşa","away":"Fenerbahçe","result":null},
+      {"number":1,"home":"Amed Sportif Faaliyetler","away":"Göztepe","result":"1"},
+      {"number":2,"home":"Kasımpaşa","away":"Fenerbahçe","result":"X"},
       {"number":3,"home":"Tümosan Konyaspor","away":"ikas Eyüpspor","result":null},
       {"number":4,"home":"Rams Başakşehir","away":"Erzurumspor FK","result":null},
       {"number":5,"home":"Galatasaray","away":"Corendon Alanyaspor","result":null},
