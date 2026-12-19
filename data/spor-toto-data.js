@@ -380,7 +380,7 @@ window.SPORT_TOTO_DATA = {
     "23": [
       {"number":1,"home":"Amed Sportif Faaliyetler","away":"Göztepe","result":"1"},
       {"number":2,"home":"Kasımpaşa","away":"Fenerbahçe","result":"X"},
-      {"number":3,"home":"Tümosan Konyaspor","away":"ikas Eyüpspor","result":null},
+      {"number":3,"home":"Tümosan Konyaspor","away":"ikas Eyüpspor","result":"1"},
       {"number":4,"home":"Rams Başakşehir","away":"Erzurumspor FK","result":null},
       {"number":5,"home":"Galatasaray","away":"Corendon Alanyaspor","result":null},
       {"number":6,"home":"Natura Dünyası Gençlerbirliği","away":"Arca Çorum FK","result":null},
