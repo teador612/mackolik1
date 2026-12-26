@@ -395,7 +395,7 @@ window.SPORT_TOTO_DATA = {
       {"number":15,"home":"A. Roma","away":"Juventus","result":"2"},
     ],
     "24": [
-      {"number":1,"home":"A. Villa","away":"Leeds Utd.","result":null},
+      {"number":1,"home":"A. Villa","away":"Leeds Utd.","result":"1"},
       {"number":2,"home":"Everton","away":"Sunderland","result":null},
       {"number":3,"home":"Fulham","away":"Brighton","result":null},
       {"number":4,"home":"Ipswich Town","away":"Brentford","result":null},
@@ -405,7 +405,7 @@ window.SPORT_TOTO_DATA = {
       {"number":8,"home":"Coventry","away":"Chelsea","result":null},
       {"number":9,"home":"Manchester Utd.","away":"N. Forest","result":null},
       {"number":10,"home":"Crystal Palace","away":"Arsenal","result":null},
-      {"number":11,"home":"Club Brugge","away":"Charleroi","result":null},
+      {"number":11,"home":"Club Brugge","away":"Charleroi","result":"X"},
       {"number":12,"home":"Kortrijk","away":"Cercle Brugge","result":null},
       {"number":13,"home":"Standard Liege","away":"Union Saint Gilloise","result":null},
       {"number":14,"home":"KAA Gent","away":"Antwerp","result":null},
