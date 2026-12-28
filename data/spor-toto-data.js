@@ -1,7 +1,7 @@
 /* Otomatik oluşturulan Spor Toto verisi. */
 window.SPORT_TOTO_DATA = {
   season: "2026-2027",
-  currentWeek: 24,
+  currentWeek: 25,
   weeks: {
     "1": [
       {"number":1,"home":"Galatasaray","away":"Çorum FK","result":"X"},
@@ -411,12 +411,29 @@ window.SPORT_TOTO_DATA = {
       {"number":14,"home":"K. Gent","away":"Antwerp","result":"1"},
       {"number":15,"home":"Mechelen","away":"Z. Waregem","result":"1"},
     ],
+    "25": [
+      {"number":1,"home":"H. City","away":"Leeds Utd.","result":null},
+      {"number":2,"home":"Tottenham","away":"Brighton","result":null},
+      {"number":3,"home":"Everton","away":"Manchester City","result":null},
+      {"number":4,"home":"Coventry","away":"Brentford","result":null},
+      {"number":5,"home":"Crystal Palace","away":"Bournemouth","result":null},
+      {"number":6,"home":"Fulham","away":"Arsenal","result":null},
+      {"number":7,"home":"Manchester Utd.","away":"Sunderland","result":null},
+      {"number":8,"home":"Newcastle Utd.","away":"N. Forest","result":null},
+      {"number":9,"home":"Aston Villa","away":"Liverpool","result":null},
+      {"number":10,"home":"Ipswich Town","away":"Chelsea","result":null},
+      {"number":11,"home":"Benfica","away":"Sporting Lizbon","result":null},
+      {"number":12,"home":"Swansea City","away":"Queens Park Rangers","result":null},
+      {"number":13,"home":"Watford","away":"Wolverhampton","result":null},
+      {"number":14,"home":"Birmingham","away":"Cardiff City","result":null},
+      {"number":15,"home":"Southampton","away":"West Ham","result":null},
+    ],
   }
 };
 
 window.SPORT_TOTO_META = {
   season: "2026-2027",
-  currentWeek: 24,
+  currentWeek: 25,
   matchesPerWeek: 15,
   historyDays: 60,
   exactOdds: true,
