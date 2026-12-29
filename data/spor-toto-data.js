@@ -412,8 +412,8 @@ window.SPORT_TOTO_DATA = {
       {"number":15,"home":"Mechelen","away":"Z. Waregem","result":"1"},
     ],
     "25": [
-      {"number":1,"home":"H. City","away":"Leeds Utd.","result":null},
-      {"number":2,"home":"Tottenham","away":"Brighton","result":null},
+      {"number":1,"home":"H. City","away":"Leeds Utd.","result":"2"},
+      {"number":2,"home":"Tottenham","away":"Brighton","result":"1"},
       {"number":3,"home":"Everton","away":"Manchester City","result":null},
       {"number":4,"home":"Coventry","away":"Brentford","result":null},
       {"number":5,"home":"Crystal Palace","away":"Bournemouth","result":null},
