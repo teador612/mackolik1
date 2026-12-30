@@ -413,8 +413,8 @@ window.SPORT_TOTO_DATA = {
     ],
     "25": [
       {"number":1,"home":"H. City","away":"Leeds Utd.","result":"2"},
-      {"number":2,"home":"Tottenham","away":"Brighton","result":"1"},
-      {"number":3,"home":"Everton","away":"Manchester City","result":null},
+      {"number":2,"home":"Tottenham","away":"Brighton","result":"X"},
+      {"number":3,"home":"Everton","away":"Manchester City","result":"X"},
       {"number":4,"home":"Coventry","away":"Brentford","result":null},
       {"number":5,"home":"Crystal Palace","away":"Bournemouth","result":null},
       {"number":6,"home":"Fulham","away":"Arsenal","result":null},
@@ -422,11 +422,11 @@ window.SPORT_TOTO_DATA = {
       {"number":8,"home":"Newcastle Utd.","away":"N. Forest","result":null},
       {"number":9,"home":"Aston Villa","away":"Liverpool","result":null},
       {"number":10,"home":"Ipswich Town","away":"Chelsea","result":null},
-      {"number":11,"home":"Benfica","away":"Sporting Lizbon","result":null},
-      {"number":12,"home":"Swansea City","away":"Queens Park Rangers","result":null},
-      {"number":13,"home":"Watford","away":"Wolverhampton","result":null},
-      {"number":14,"home":"Birmingham","away":"Cardiff City","result":null},
-      {"number":15,"home":"Southampton","away":"West Ham","result":null},
+      {"number":11,"home":"Benfica","away":"Sporting Lizbon","result":"1"},
+      {"number":12,"home":"Swansea City","away":"Queens Park Rangers","result":"X"},
+      {"number":13,"home":"Watford","away":"Wolverhampton","result":"X"},
+      {"number":14,"home":"Birmingham","away":"Cardiff City","result":"2"},
+      {"number":15,"home":"Southampton","away":"West Ham","result":"2"},
     ],
   }
 };
