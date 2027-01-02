@@ -430,7 +430,7 @@ window.SPORT_TOTO_DATA = {
     ],
     "26": [
       {"number":1,"home":"Galatasaray","away":"Tümosan Konyaspor","result":null},
-      {"number":2,"home":"Leeds Utd.","away":"Everton","result":null},
+      {"number":2,"home":"Leeds Utd.","away":"Everton","result":"1"},
       {"number":3,"home":"Brighton","away":"Manchester Utd.","result":null},
       {"number":4,"home":"Brentford","away":"Crystal Palace","result":null},
       {"number":5,"home":"Sunderland","away":"Hull City","result":null},
